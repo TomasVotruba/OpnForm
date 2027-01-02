@@ -7,7 +7,7 @@ use App\Service\CustomDomainOwnershipService;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Http\Request;
 
-class CustomDomainRequest extends FormRequest
+final class CustomDomainRequest extends FormRequest
 {
     public const string CUSTOM_DOMAINS_REGEX = CustomDomainOwnershipService::DOMAIN_REGEX;
 

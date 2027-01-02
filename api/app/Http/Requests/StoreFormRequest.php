@@ -2,7 +2,7 @@
 
 namespace App\Http\Requests;
 
-class StoreFormRequest extends UserFormRequest
+final class StoreFormRequest extends UserFormRequest
 {
     /**
      * Get the validation rules that apply to the request.

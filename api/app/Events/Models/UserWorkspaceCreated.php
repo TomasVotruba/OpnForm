@@ -6,7 +6,7 @@ use App\Models\UserWorkspace;
 use Illuminate\Foundation\Events\Dispatchable;
 use Illuminate\Queue\SerializesModels;
 
-class UserWorkspaceCreated
+final class UserWorkspaceCreated
 {
     use Dispatchable;
     use SerializesModels;

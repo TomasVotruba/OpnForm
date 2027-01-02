@@ -2,7 +2,7 @@
 
 namespace App\Http\Requests;
 
-class UpdateFormRequest extends UserFormRequest
+final class UpdateFormRequest extends UserFormRequest
 {
     public function authorize(): bool
     {

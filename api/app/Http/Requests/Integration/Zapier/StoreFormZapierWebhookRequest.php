@@ -7,7 +7,7 @@ use App\Models\Integration\FormZapierWebhook;
 use App\Rules\PublicWebhookUrlRule;
 use Illuminate\Foundation\Http\FormRequest;
 
-class StoreFormZapierWebhookRequest extends FormRequest
+final class StoreFormZapierWebhookRequest extends FormRequest
 {
     /**
      * Get the validation rules that apply to the request.

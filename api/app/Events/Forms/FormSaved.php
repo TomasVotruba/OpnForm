@@ -6,7 +6,7 @@ use App\Models\Forms\Form;
 use Illuminate\Foundation\Events\Dispatchable;
 use Illuminate\Queue\SerializesModels;
 
-class FormSaved
+final class FormSaved
 {
     use Dispatchable;
     use SerializesModels;

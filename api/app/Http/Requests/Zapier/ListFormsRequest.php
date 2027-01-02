@@ -6,7 +6,7 @@ use App\Models\Workspace;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-class ListFormsRequest extends FormRequest
+final class ListFormsRequest extends FormRequest
 {
     public function rules(): array
     {

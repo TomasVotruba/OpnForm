@@ -6,7 +6,7 @@ use App\Models\Workspace;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Http\Request;
 
-class EmailSettingsRequest extends FormRequest
+final class EmailSettingsRequest extends FormRequest
 {
     public Workspace $workspace;
 

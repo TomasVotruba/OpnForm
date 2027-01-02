@@ -6,7 +6,7 @@ use App\Service\Billing\Feature;
 use App\Service\Billing\PlanAccessService;
 use Illuminate\Foundation\Http\FormRequest;
 
-class AiGenerateFieldsRequest extends FormRequest
+final class AiGenerateFieldsRequest extends FormRequest
 {
     /**
      * Get the validation rules that apply to the request.

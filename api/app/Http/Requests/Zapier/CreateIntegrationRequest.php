@@ -7,7 +7,7 @@ use App\Rules\PublicWebhookUrlRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-class CreateIntegrationRequest extends FormRequest
+final class CreateIntegrationRequest extends FormRequest
 {
     public function rules(): array
     {

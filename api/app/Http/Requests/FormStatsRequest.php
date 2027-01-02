@@ -5,7 +5,7 @@ namespace App\Http\Requests;
 use Illuminate\Foundation\Http\FormRequest;
 use Carbon\Carbon;
 
-class FormStatsRequest extends FormRequest
+final class FormStatsRequest extends FormRequest
 {
     public function authorize(): bool
     {

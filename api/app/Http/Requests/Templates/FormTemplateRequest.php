@@ -5,7 +5,7 @@ namespace App\Http\Requests\Templates;
 use App\Models\Template;
 use Illuminate\Foundation\Http\FormRequest;
 
-class FormTemplateRequest extends FormRequest
+final class FormTemplateRequest extends FormRequest
 {
     private const array LIST_FIELDS = [
         'types',

@@ -6,7 +6,7 @@ use App\Models\Forms\Form;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-class DeleteIntegrationRequest extends FormRequest
+final class DeleteIntegrationRequest extends FormRequest
 {
     public function rules(): array
     {

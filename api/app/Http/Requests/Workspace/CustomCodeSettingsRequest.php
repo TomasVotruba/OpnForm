@@ -7,7 +7,7 @@ use App\Rules\CssOnlyRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Http\Request;
 
-class CustomCodeSettingsRequest extends FormRequest
+final class CustomCodeSettingsRequest extends FormRequest
 {
     public Workspace $workspace;
 

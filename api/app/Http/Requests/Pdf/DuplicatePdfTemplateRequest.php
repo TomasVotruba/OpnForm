@@ -4,7 +4,7 @@ namespace App\Http\Requests\Pdf;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-class DuplicatePdfTemplateRequest extends FormRequest
+final class DuplicatePdfTemplateRequest extends FormRequest
 {
     public function rules(): array
     {

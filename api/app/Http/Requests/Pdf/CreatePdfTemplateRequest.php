@@ -4,7 +4,7 @@ namespace App\Http\Requests\Pdf;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-class CreatePdfTemplateRequest extends FormRequest
+final class CreatePdfTemplateRequest extends FormRequest
 {
     /**
      * @return array<string, mixed>

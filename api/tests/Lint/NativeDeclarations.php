@@ -32,6 +32,7 @@ final class NativeDeclarations extends NodeVisitorAbstract
     private string $file;
     private array $errors = [];
     private array $candidates = [];
+    private array $finalCandidates = [];
     private array $extended = [];
 
     public function __construct()
@@ -79,6 +80,10 @@ final class NativeDeclarations extends NodeVisitorAbstract
         if ($node instanceof Class_) {
             if ($node->extends) {
                 $this->extended[$node->extends->toLowerString()] = true;
+            }
+            if ($node->name && !$node->isFinal() && !$node->isAbstract()
+                && (str_starts_with($this->file, 'app/Http/Requests/') || str_starts_with($this->file, 'app/Events/'))) {
+                $this->finalCandidates[$node->namespacedName->toLowerString()] = "{$location} Declare class {$node->name} final.";
             }
             if ($this->canBeReadonly($node)) {
                 $this->candidates[$node->namespacedName->toLowerString()] = "{$location} Declare class {$node->name} readonly.";
@@ -271,6 +276,10 @@ final class NativeDeclarations extends NodeVisitorAbstract
 
     public function errors(): array
     {
-        return array_merge($this->errors, array_values(array_diff_key($this->candidates, $this->extended)));
+        return array_merge(
+            $this->errors,
+            array_values(array_diff_key($this->candidates, $this->extended)),
+            array_values(array_diff_key($this->finalCandidates, $this->extended)),
+        );
     }
 }

@@ -6,7 +6,7 @@ use App\Models\Forms\Form;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-class PollSubmissionRequest extends FormRequest
+final class PollSubmissionRequest extends FormRequest
 {
     /**
      * Get the validation rules that apply to the request.

@@ -4,7 +4,7 @@ namespace App\Http\Requests\AdminApi;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-class ActionRequest extends FormRequest
+final class ActionRequest extends FormRequest
 {
     public function rules(): array
     {

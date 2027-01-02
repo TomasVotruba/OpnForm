@@ -10,7 +10,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
-class FormIntegrationsRequest extends FormRequest
+final class FormIntegrationsRequest extends FormRequest
 {
     public array $integrationRules = [];
 

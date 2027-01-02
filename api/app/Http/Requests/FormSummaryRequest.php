@@ -4,7 +4,7 @@ namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-class FormSummaryRequest extends FormRequest
+final class FormSummaryRequest extends FormRequest
 {
     public function authorize(): bool
     {

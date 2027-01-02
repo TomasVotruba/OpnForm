@@ -8,7 +8,7 @@ use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
-class FormSubmissionExportRequest extends FormRequest
+final class FormSubmissionExportRequest extends FormRequest
 {
     public Form $form;
 

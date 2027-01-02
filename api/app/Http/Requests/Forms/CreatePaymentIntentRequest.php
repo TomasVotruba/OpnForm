@@ -4,7 +4,7 @@ namespace App\Http\Requests\Forms;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-class CreatePaymentIntentRequest extends FormRequest
+final class CreatePaymentIntentRequest extends FormRequest
 {
     public function authorize(): bool
     {

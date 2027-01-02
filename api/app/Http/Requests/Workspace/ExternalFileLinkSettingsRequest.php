@@ -8,7 +8,7 @@ use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
-class ExternalFileLinkSettingsRequest extends FormRequest
+final class ExternalFileLinkSettingsRequest extends FormRequest
 {
     public Workspace $workspace;
 

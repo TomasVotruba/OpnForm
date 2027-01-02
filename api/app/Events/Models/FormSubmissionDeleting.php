@@ -6,7 +6,7 @@ use App\Models\Forms\FormSubmission;
 use Illuminate\Foundation\Events\Dispatchable;
 use Illuminate\Queue\SerializesModels;
 
-class FormSubmissionDeleting
+final class FormSubmissionDeleting
 {
     use Dispatchable;
     use SerializesModels;

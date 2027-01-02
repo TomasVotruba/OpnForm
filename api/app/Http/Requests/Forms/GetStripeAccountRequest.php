@@ -7,7 +7,7 @@ use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
 
-class GetStripeAccountRequest extends FormRequest
+final class GetStripeAccountRequest extends FormRequest
 {
     protected ?OAuthProvider $previewProvider = null;
 

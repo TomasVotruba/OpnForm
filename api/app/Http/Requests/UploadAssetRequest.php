@@ -4,7 +4,7 @@ namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-class UploadAssetRequest extends FormRequest
+final class UploadAssetRequest extends FormRequest
 {
     public const int FORM_ASSET_MAX_SIZE = 5000000;
 

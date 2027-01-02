@@ -7,7 +7,7 @@ use Illuminate\Broadcasting\InteractsWithSockets;
 use Illuminate\Foundation\Events\Dispatchable;
 use Illuminate\Queue\SerializesModels;
 
-class FormIntegrationsEventCreated
+final class FormIntegrationsEventCreated
 {
     use Dispatchable;
     use InteractsWithSockets;

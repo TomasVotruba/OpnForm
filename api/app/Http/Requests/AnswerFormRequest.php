@@ -23,7 +23,7 @@ use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Str;
 use Stevebauman\Purify\Facades\Purify;
 
-class AnswerFormRequest extends FormRequest
+final class AnswerFormRequest extends FormRequest
 {
     public Form $form;
 

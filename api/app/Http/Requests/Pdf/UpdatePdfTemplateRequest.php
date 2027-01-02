@@ -6,7 +6,7 @@ use App\Models\Forms\Form;
 use App\Rules\PdfZoneMappingsRule;
 use Illuminate\Foundation\Http\FormRequest;
 
-class UpdatePdfTemplateRequest extends FormRequest
+final class UpdatePdfTemplateRequest extends FormRequest
 {
     /**
      * Get the validation rules that apply to the request.
