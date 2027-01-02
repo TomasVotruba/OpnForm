@@ -61,8 +61,8 @@
         "mockery/mockery": "^1.6",
         "nikic/php-parser": "^5.0",
         "nunomaduro/collision": "*",
-        "pestphp/pest": "^3.0",
-        "pestphp/pest-plugin-laravel": "^3.0",
+        "pestphp/pest": "^4.0",
+        "pestphp/pest-plugin-laravel": "^4.0",
         "spatie/laravel-ignition": "*"
     },
     "config": {
