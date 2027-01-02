@@ -4,11 +4,12 @@ namespace Tests\Unit\Rules;
 
 use App\Rules\CssOnlyRule;
 use Illuminate\Support\Facades\Validator;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
 class CssOnlyRuleTest extends TestCase
 {
-    /** @test */
+    #[Test]
     public function it_accepts_valid_css(): void
     {
         $data = ['css' => 'body { color: red; } .card > .title { font-weight: 700; }'];
@@ -16,7 +17,7 @@ class CssOnlyRuleTest extends TestCase
         $this->assertTrue($v->passes());
     }
 
-    /** @test */
+    #[Test]
     public function it_rejects_html_like_content(): void
     {
         $data = ['css' => '<div>bad</div>'];
@@ -24,7 +25,7 @@ class CssOnlyRuleTest extends TestCase
         $this->assertFalse($v->passes());
     }
 
-    /** @test */
+    #[Test]
     public function it_rejects_expression_function(): void
     {
         $data = ['css' => 'div { width: expression(alert(1)); }'];
@@ -32,7 +33,7 @@ class CssOnlyRuleTest extends TestCase
         $this->assertFalse($v->passes());
     }
 
-    /** @test */
+    #[Test]
     public function it_rejects_ie_behavior_property(): void
     {
         $data = ['css' => 'div { behavior: url(#default#VML); }'];
@@ -40,7 +41,7 @@ class CssOnlyRuleTest extends TestCase
         $this->assertFalse($v->passes());
     }
 
-    /** @test */
+    #[Test]
     public function it_accepts_http_https_urls_and_safe_data_images(): void
     {
         $ok = [
@@ -53,7 +54,7 @@ class CssOnlyRuleTest extends TestCase
         }
     }
 
-    /** @test */
+    #[Test]
     public function it_rejects_dangerous_urls(): void
     {
         $bad = [
@@ -68,7 +69,7 @@ class CssOnlyRuleTest extends TestCase
         }
     }
 
-    /** @test */
+    #[Test]
     public function it_validates_import_urls(): void
     {
         $ok = ['@import url("https://example.com/styles.css"); body{color:#000}'];
@@ -84,7 +85,7 @@ class CssOnlyRuleTest extends TestCase
         }
     }
 
-    /** @test */
+    #[Test]
     public function it_allows_empty_string(): void
     {
         $v = Validator::make(['css' => ''], ['css' => [new CssOnlyRule()]]);
