@@ -5,8 +5,9 @@ use App\Service\Billing\Feature;
 use App\Service\Billing\PlanAccessService;
 use App\Service\Billing\PlanTier;
 use Illuminate\Support\Str;
+use Tests\TestCase;
 
-uses(\Tests\TestCase::class);
+pest()->extend(TestCase::class);
 
 function createSubscriptionForPlanOverrideTest($user, string $status = 'active')
 {

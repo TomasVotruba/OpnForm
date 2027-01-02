@@ -2,8 +2,9 @@
 
 use App\Models\Forms\Form;
 use App\Service\Forms\FormSpamContentAnalyzer;
+use Tests\TestCase;
 
-uses(\Tests\TestCase::class);
+pest()->extend(TestCase::class);
 
 function makeSpamAnalyzerForm(array $properties): Form
 {

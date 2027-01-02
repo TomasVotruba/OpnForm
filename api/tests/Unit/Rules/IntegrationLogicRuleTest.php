@@ -3,7 +3,7 @@
 use App\Rules\IntegrationLogicRule;
 use Tests\TestCase;
 
-uses(TestCase::class);
+pest()->extend(TestCase::class);
 
 function integrationMentionValue(string $fieldId, string $fieldName): string
 {

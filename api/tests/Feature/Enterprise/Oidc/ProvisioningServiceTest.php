@@ -15,8 +15,8 @@ use Tests\TestHelpers;
 
 require_once __DIR__ . '/../../../TestHelpers/OidcTestHelpers.php';
 
-uses(TestHelpers::class);
-uses()->group('oidc', 'feature');
+pest()->use(TestHelpers::class);
+pest()->group('oidc', 'feature');
 
 afterEach(function (): void {
     Mockery::close();

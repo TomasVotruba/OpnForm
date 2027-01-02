@@ -70,6 +70,10 @@ final class NativeDeclarations extends NodeVisitorAbstract
         if ($node instanceof Node\Expr\FuncCall) {
             $this->checkArrayCallbackParams($node);
         }
+        if ($node instanceof Node\Expr\FuncCall && str_starts_with($this->file, 'tests/')
+            && $node->name instanceof Name && $node->name->toLowerString() === 'uses') {
+            $this->errors[] = "{$location} Configure Pest with pest() over uses().";
+        }
         if ($node instanceof ClassConst && !$node->type) {
             $this->errors[] = "{$location} Declare a native type for class constant {$node->consts[0]->name}.";
         }

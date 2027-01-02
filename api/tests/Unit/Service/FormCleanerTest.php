@@ -4,8 +4,9 @@ use App\Service\Forms\FormCleaner;
 use App\Service\License\LicenseCheckResult;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
+use Tests\TestCase;
 
-uses(\Tests\TestCase::class);
+pest()->extend(TestCase::class);
 
 describe('FormCleaner custom code policy', function (): void {
     beforeEach(function (): void {

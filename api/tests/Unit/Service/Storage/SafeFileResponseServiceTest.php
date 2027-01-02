@@ -4,7 +4,7 @@ use App\Service\Storage\SafeFileResponseService;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
-uses(TestCase::class);
+pest()->extend(TestCase::class);
 
 it('serves audio assets inline', function (): void {
     $stream = fopen('php://temp', 'r+');

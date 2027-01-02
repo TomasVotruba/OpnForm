@@ -1,6 +1,6 @@
 <?php
 
-uses(\Tests\TestCase::class);
+pest()->extend(\Tests\TestCase::class);
 
 it('can create pro user who are subscribed', function (): void {
     $user = $this->actingAsProUser();

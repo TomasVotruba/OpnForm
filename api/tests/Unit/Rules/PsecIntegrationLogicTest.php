@@ -3,7 +3,7 @@
 use App\Rules\IntegrationLogicRule;
 use Tests\TestCase;
 
-uses(TestCase::class);
+pest()->extend(TestCase::class);
 
 it('rejects unknown operators and malformed group nodes before traversal', function (): void {
     $rule = new IntegrationLogicRule();

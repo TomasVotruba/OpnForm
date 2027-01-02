@@ -10,7 +10,7 @@ use Tymon\JWTAuth\Exceptions\JWTException;
 use Tymon\JWTAuth\Exceptions\TokenBlacklistedException;
 use Tymon\JWTAuth\Facades\JWTAuth;
 
-uses()->group('two-factor', 'feature');
+pest()->group('two-factor', 'feature');
 
 dataset('two-factor login methods', ['password', 'google_one_tap', 'google']);
 

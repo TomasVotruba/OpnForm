@@ -14,8 +14,8 @@ use Tests\TestHelpers;
 require_once __DIR__ . '/../../../TestHelpers/OidcTestHelpers.php';
 require_once __DIR__.'/../../../TestHelpers/TrustedProxyTestHelpers.php';
 
-uses(TestHelpers::class);
-uses()->group('oidc', 'feature');
+pest()->use(TestHelpers::class);
+pest()->group('oidc', 'feature');
 
 if (!function_exists('cacheOidcState')) {
     function cacheOidcState(IdentityConnection $connection, string $state, string $verifier = 'valid-state-verifier', int $ttlSeconds = 600): string

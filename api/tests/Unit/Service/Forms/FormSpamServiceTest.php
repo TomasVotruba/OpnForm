@@ -5,8 +5,9 @@ use App\Models\User;
 use App\Service\Forms\FormSpamContentAnalyzer;
 use App\Service\Forms\FormSpamService;
 use App\Service\UserActionService;
+use Tests\TestCase;
 
-uses(\Tests\TestCase::class);
+pest()->extend(TestCase::class);
 
 it('checks spam keywords against real form properties instead of the missing fields attribute', function (): void {
     config()->set('spam.keywords', ['sign in']);

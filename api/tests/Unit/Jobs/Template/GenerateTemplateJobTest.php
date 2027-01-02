@@ -3,8 +3,9 @@
 use App\Jobs\Template\GenerateTemplateJob;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Http;
+use Tests\TestCase;
 
-uses(\Tests\TestCase::class);
+pest()->extend(TestCase::class);
 
 beforeEach(function (): void {
     Config::set('services.unsplash.access_key', 'test-unsplash-key');

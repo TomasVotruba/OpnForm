@@ -3,7 +3,7 @@
 use App\Models\Forms\Form;
 use App\Service\Forms\FormCleaner;
 
-uses(Tests\TestCase::class);
+pest()->extend(Tests\TestCase::class);
 
 it('sanitizes raw MCP form data with the same common cleaner', function (): void {
     $cleaned = app(FormCleaner::class)->processData([

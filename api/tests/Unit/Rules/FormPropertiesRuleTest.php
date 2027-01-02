@@ -3,7 +3,7 @@
 use App\Rules\FormPropertiesRule;
 use Tests\TestCase;
 
-uses(TestCase::class);
+pest()->extend(TestCase::class);
 
 describe('FormPropertiesRule', function (): void {
     it('returns field-local errors for malformed core values without throwing', function (): void {

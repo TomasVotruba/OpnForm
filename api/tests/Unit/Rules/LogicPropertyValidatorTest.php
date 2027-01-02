@@ -4,7 +4,7 @@ use App\Rules\PropertyValidators\LogicPropertyValidator;
 use App\Service\Forms\FormRegex;
 use Tests\TestCase;
 
-uses(TestCase::class);
+pest()->extend(TestCase::class);
 
 describe('LogicPropertyValidator action validation', function (): void {
     it('passes with empty logic', function (): void {

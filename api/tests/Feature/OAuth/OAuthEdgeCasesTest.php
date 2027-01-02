@@ -6,7 +6,7 @@ use App\Models\Workspace;
 use Illuminate\Support\Facades\Cache;
 use Tests\TestHelpers\MockOAuthProviders;
 
-uses()->group('oauth', 'edge-cases');
+pest()->group('oauth', 'edge-cases');
 
 beforeEach(function (): void {
     // Mock Google OAuth provider for edge case testing

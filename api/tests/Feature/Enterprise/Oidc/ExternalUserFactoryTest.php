@@ -3,8 +3,8 @@
 use App\Enterprise\Oidc\ExternalUserFactory;
 use Tests\TestHelpers;
 
-uses(TestHelpers::class);
-uses()->group('oidc', 'feature');
+pest()->use(TestHelpers::class);
+pest()->group('oidc', 'feature');
 
 describe('ExternalUserFactory', function (): void {
 

@@ -5,8 +5,9 @@ use App\Models\Integration\FormIntegration;
 use App\Models\User;
 use App\Service\Integrations\EmailIntegrationSpamService;
 use App\Service\UserActionService;
+use Tests\TestCase;
 
-uses(\Tests\TestCase::class);
+pest()->extend(TestCase::class);
 
 it('skips ai email integration spam checks when the openai key is missing', function (): void {
     config()->set('opnform.admin_emails', []);

@@ -4,7 +4,7 @@ use App\Service\AI\Prompts\Form\GenerateFormFieldsPrompt;
 use App\Service\AI\Prompts\Form\GenerateFormPrompt;
 use App\Service\Forms\AgentFormAuthoringGuide;
 
-uses(Tests\TestCase::class);
+pest()->extend(Tests\TestCase::class);
 
 beforeEach(fn (): null => config(['services.openai.api_key' => 'offline-unused-test-token']));
 

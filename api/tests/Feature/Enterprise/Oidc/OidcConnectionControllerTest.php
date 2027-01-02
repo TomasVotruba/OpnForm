@@ -10,7 +10,7 @@ use App\Service\License\LicenseCheckResult;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Crypt;
 
-uses()->group('oidc', 'feature');
+pest()->group('oidc', 'feature');
 
 beforeEach(function (): void {
     $this->mock(CustomDomainOwnershipService::class)->shouldReceive('verify')->andReturnFalse();

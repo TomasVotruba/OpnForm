@@ -5,8 +5,8 @@ use App\Models\User;
 use App\Models\Workspace;
 use Tests\TestHelpers;
 
-uses(TestHelpers::class);
-uses()->group('oidc', 'feature');
+pest()->use(TestHelpers::class);
+pest()->group('oidc', 'feature');
 
 describe('DomainJoiner', function (): void {
     it('extracts domain from email', function (): void {

@@ -4,7 +4,7 @@ use App\Enterprise\Oidc\Adapters\OAuthOidcDriver;
 use App\Enterprise\Oidc\ConnectionManager;
 use App\Enterprise\Oidc\Models\IdentityConnection;
 
-uses()->group('oidc', 'feature');
+pest()->group('oidc', 'feature');
 
 describe('ConnectionManager', function (): void {
     it('builds OAuthOidcDriver instance', function (): void {

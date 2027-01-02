@@ -4,7 +4,7 @@ use App\Rules\PublicMediaUrlRule;
 use Illuminate\Support\Facades\Validator;
 use Tests\TestCase;
 
-uses(TestCase::class);
+pest()->extend(TestCase::class);
 
 it('accepts durable public HTTPS media URLs', function (): void {
     $validator = Validator::make([

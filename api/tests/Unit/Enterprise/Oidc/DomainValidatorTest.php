@@ -4,8 +4,8 @@ use App\Enterprise\Oidc\DomainValidator;
 use App\Models\User;
 use Tests\TestCase;
 
-uses(TestCase::class);
-uses()->group('oidc', 'unit');
+pest()->extend(TestCase::class);
+pest()->group('oidc', 'unit');
 
 describe('DomainValidator', function (): void {
     $validator = new DomainValidator();

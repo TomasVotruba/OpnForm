@@ -4,7 +4,7 @@ use App\Enums\SettingsKey;
 use App\Models\Setting;
 use Tests\TestCase;
 
-uses(TestCase::class);
+pest()->extend(TestCase::class);
 
 describe('Setting', function (): void {
     beforeEach(function (): void {

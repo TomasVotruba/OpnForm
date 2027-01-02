@@ -5,8 +5,9 @@ use App\Service\Billing\Feature;
 use App\Service\Billing\PlanAccessService;
 use App\Service\License\LicenseCheckResult;
 use Illuminate\Support\Facades\Cache;
+use Tests\TestCase;
 
-uses(\Tests\TestCase::class);
+pest()->extend(TestCase::class);
 
 beforeEach(function (): void {
     $this->service = app(PlanAccessService::class);

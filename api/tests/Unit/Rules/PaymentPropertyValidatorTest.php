@@ -4,8 +4,9 @@ use App\Rules\PropertyValidators\PaymentPropertyValidator;
 use App\Models\OAuthProvider;
 use App\Models\User;
 use App\Models\Workspace;
+use Tests\TestCase;
 
-uses(\Tests\TestCase::class);
+pest()->extend(TestCase::class);
 
 beforeEach(function (): void {
     $this->user = User::factory()->create();

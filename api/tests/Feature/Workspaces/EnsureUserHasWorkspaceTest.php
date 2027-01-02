@@ -6,7 +6,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use App\Jobs\Billing\RemoveWorkspaceGuests;
 use Illuminate\Support\Facades\DB;
 
-uses(RefreshDatabase::class);
+pest()->use(RefreshDatabase::class);
 
 test('detaching user from last workspace creates a default one via controller', function (): void {
     // Arrange: User with one workspace, acting user is admin

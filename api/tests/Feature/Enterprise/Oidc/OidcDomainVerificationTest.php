@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Notification;
 
 require_once __DIR__.'/../../../TestHelpers/OidcTestHelpers.php';
 
-uses()->group('oidc', 'feature');
+pest()->group('oidc', 'feature');
 
 beforeEach(function (): void {
     config(['app.self_hosted' => true, 'cashier.key' => null, 'oidc.trusted_domains' => []]);

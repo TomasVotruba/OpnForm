@@ -3,7 +3,7 @@
 use App\Rules\ComputedVariablesRule;
 use Tests\TestCase;
 
-uses(TestCase::class);
+pest()->extend(TestCase::class);
 
 it('returns every actionable formula error on its variable path', function (): void {
     $validator = validator([

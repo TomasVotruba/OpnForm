@@ -5,8 +5,9 @@ use App\Open\MentionParser;
 use App\Service\Forms\FormLogicConditionChecker;
 use App\Service\Formulas\ComputedVariableEvaluator;
 use Illuminate\Support\Facades\Notification;
+use Tests\TestHelpers;
 
-uses(\Tests\TestHelpers::class);
+pest()->use(TestHelpers::class);
 
 beforeEach(function (): void {
     $this->user = $this->createUser();

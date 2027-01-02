@@ -5,8 +5,8 @@ use App\Enterprise\Oidc\Models\IdentityConnection;
 use Laravel\Socialite\Contracts\User as SocialiteUser;
 use Tests\TestHelpers;
 
-uses(TestHelpers::class);
-uses()->group('oidc', 'feature');
+pest()->use(TestHelpers::class);
+pest()->group('oidc', 'feature');
 
 afterEach(function (): void {
     Mockery::close();

@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 
-uses(TestCase::class);
+pest()->extend(TestCase::class);
 
 beforeEach(function (): void {
     // Isolate legacy suppression tables; individual tests install their own mail veto.

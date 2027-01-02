@@ -5,8 +5,8 @@ use App\Models\User;
 use Illuminate\Support\Facades\Validator;
 use Tests\TestCase;
 
-uses(TestCase::class);
-uses()->group('oidc', 'unit');
+pest()->extend(TestCase::class);
+pest()->group('oidc', 'unit');
 
 describe('ValidOidcDomain Rule', function (): void {
     it('passes when domain matches user email domain', function (): void {

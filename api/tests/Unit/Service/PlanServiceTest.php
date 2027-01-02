@@ -4,8 +4,9 @@ use App\Models\User;
 use App\Models\Workspace;
 use App\Service\Plan\PlanService;
 use Illuminate\Support\Str;
+use Tests\TestCase;
 
-uses(\Tests\TestCase::class);
+pest()->extend(TestCase::class);
 
 beforeEach(function (): void {
     $this->planService = app(PlanService::class);

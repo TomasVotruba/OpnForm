@@ -1,8 +1,9 @@
 <?php
 
-uses(\Tests\TestCase::class);
-
 use App\Service\Storage\FileUploadPathService;
+use Tests\TestCase;
+
+pest()->extend(TestCase::class);
 
 describe('FileUploadPathService', function (): void {
     describe('getFileUploadPath', function (): void {

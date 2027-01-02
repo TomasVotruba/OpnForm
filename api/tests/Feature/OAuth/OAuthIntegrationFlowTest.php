@@ -3,7 +3,7 @@
 use Illuminate\Support\Facades\Cache;
 use Tests\TestHelpers\MockOAuthProviders;
 
-uses()->group('oauth', 'integration');
+pest()->group('oauth', 'integration');
 
 beforeEach(function (): void {
     // Mock Google OAuth provider with comprehensive responses

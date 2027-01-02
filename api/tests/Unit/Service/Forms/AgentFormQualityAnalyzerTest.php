@@ -3,7 +3,7 @@
 use App\Service\Forms\AgentFormDefinition;
 use App\Service\Forms\AgentFormQualityAnalyzer;
 
-uses(Tests\TestCase::class);
+pest()->extend(Tests\TestCase::class);
 
 it('returns actionable warnings with severity for a minimal machine-like form', function (): void {
     $definition = app(AgentFormDefinition::class)->normalizeAndValidate([

@@ -3,8 +3,9 @@
 use App\Service\Billing\BillingStateResolver;
 use App\Service\Billing\PlanTier;
 use Illuminate\Support\Str;
+use Tests\TestCase;
 
-uses(\Tests\TestCase::class);
+pest()->extend(TestCase::class);
 
 beforeEach(function (): void {
     $this->resolver = app(BillingStateResolver::class);

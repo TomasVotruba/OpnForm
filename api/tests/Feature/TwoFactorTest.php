@@ -4,7 +4,7 @@ use App\Models\User;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\RateLimiter;
 
-uses()->group('two-factor', 'feature');
+pest()->group('two-factor', 'feature');
 
 beforeEach(function (): void {
     // Clear cache before each test

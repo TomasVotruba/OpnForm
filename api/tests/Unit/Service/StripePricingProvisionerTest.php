@@ -2,8 +2,9 @@
 
 use App\Service\Billing\StripePricingProvisioner;
 use Stripe\StripeClient;
+use Tests\TestCase;
 
-uses(\Tests\TestCase::class);
+pest()->extend(TestCase::class);
 
 beforeEach(function (): void {
     $this->provisioner = new StripePricingProvisioner(new StripeClient('sk_test_fake'));

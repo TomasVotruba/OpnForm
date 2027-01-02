@@ -4,8 +4,9 @@ use App\Events\Forms\FormSaved;
 use App\Models\Forms\FormSubmission;
 use App\Service\Forms\FormAutoIncrementSequence;
 use Illuminate\Support\Facades\Event;
+use Tests\TestCase;
 
-uses(\Tests\TestCase::class);
+pest()->extend(TestCase::class);
 
 it('allocates monotonically increasing ids atomically per form', function (): void {
     $user = $this->createProUser();

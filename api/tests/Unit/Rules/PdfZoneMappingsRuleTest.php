@@ -7,7 +7,7 @@ use App\Rules\PdfZoneMappingsRule;
 use Illuminate\Support\Facades\Validator;
 use Tests\TestCase;
 
-uses(TestCase::class);
+pest()->extend(TestCase::class);
 
 function createPdfZoneForm(array $attributes = []): Form
 {

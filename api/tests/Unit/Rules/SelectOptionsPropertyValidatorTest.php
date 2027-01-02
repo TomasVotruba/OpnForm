@@ -3,7 +3,7 @@
 use App\Rules\PropertyValidators\SelectOptionsPropertyValidator;
 use Tests\TestCase;
 
-uses(TestCase::class);
+pest()->extend(TestCase::class);
 
 describe('SelectOptionsPropertyValidator type filtering', function (): void {
     it('skips validation for non-select types', function (): void {

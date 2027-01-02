@@ -2,7 +2,7 @@
 
 use App\Service\Forms\FormDataNormalizer;
 
-uses(Tests\TestCase::class);
+pest()->extend(Tests\TestCase::class);
 
 it('uses one normalization path for form titles, properties, and select options', function (): void {
     $normalized = app(FormDataNormalizer::class)->normalize([

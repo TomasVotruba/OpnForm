@@ -3,7 +3,7 @@
 use App\Enterprise\Oidc\Models\IdentityConnection;
 use App\Enterprise\Oidc\RoleMapper;
 
-uses()->group('oidc', 'feature');
+pest()->group('oidc', 'feature');
 
 describe('RoleMapper', function (): void {
     it('returns null when no groups provided', function (): void {

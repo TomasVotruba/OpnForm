@@ -1,8 +1,9 @@
 <?php
 
-uses(\Tests\TestCase::class);
-
 use App\Service\Storage\FilenameUrlEncoder;
+use Tests\TestCase;
+
+pest()->extend(TestCase::class);
 
 describe('FilenameUrlEncoder', function (): void {
     describe('encode', function (): void {

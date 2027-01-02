@@ -3,8 +3,9 @@
 use App\Models\Forms\Form;
 use App\Models\Integration\FormIntegration;
 use App\Service\AI\Prompts\Integration\CheckSpamEmailIntegrationPrompt;
+use Tests\TestCase;
 
-uses(\Tests\TestCase::class);
+pest()->extend(TestCase::class);
 
 it('treats default forms with only hidden, disabled, or display blocks as dummy forms', function (): void {
     $form = (new Form())->forceFill([
