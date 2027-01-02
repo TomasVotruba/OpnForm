@@ -9,7 +9,7 @@ it('create form with hcaptcha and raise validation issue', function (): void {
     ]);
 
     $this->postJson(route('forms.answer', $form->slug), [])
-        ->assertStatus(422)
+        ->assertUnprocessable()
         ->assertJson([
             'message' => 'Please complete the captcha.',
             'errors' => [
@@ -29,7 +29,7 @@ it('create form with recaptcha and raise validation issue', function (): void {
     ]);
 
     $this->postJson(route('forms.answer', $form->slug), [])
-        ->assertStatus(422)
+        ->assertUnprocessable()
         ->assertJson([
             'message' => 'Please complete the captcha.',
             'errors' => [

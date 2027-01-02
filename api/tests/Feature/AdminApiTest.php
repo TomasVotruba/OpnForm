@@ -290,7 +290,7 @@ it('does not downgrade a completed template when dispatch acknowledgement fails'
     });
     app()->instance(\App\Service\Admin\AdminOperations::class, $service);
     $this->withToken($token->plainTextToken)->withHeader('Idempotency-Key', 'concurrent-template-2')
-        ->postJson('/external/admin/v1/actions/create-template', ['action_id' => $id, 'template_prompt' => 'Contact form'])->assertStatus(500);
+        ->postJson('/external/admin/v1/actions/create-template', ['action_id' => $id, 'template_prompt' => 'Contact form'])->assertInternalServerError();
     expect(AdminApiAction::find($id)->status)->toBe('completed');
     expect(AdminApiAction::find($id)->result)->toBe(['template_slug' => 'generated-template']);
 });

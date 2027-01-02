@@ -22,7 +22,7 @@ it('can not create more than 1 workspace for free user', function (): void {
         'name' => 'Workspace Test 2',
         'icon' => '🧪',
     ])
-        ->assertStatus(403)
+        ->assertForbidden()
         ->assertJson([
             'message' => 'You have reached the workspace limit for Free plan. Upgrade to create additional workspaces.',
         ]);
@@ -58,7 +58,7 @@ it('can create and delete Workspace', function (): void {
         } else {
             // Last workspace can not delete
             $this->deleteJson(route('open.workspaces.delete', $workspace))
-                ->assertStatus(403);
+                ->assertForbidden();
         }
     }
 });
@@ -127,7 +127,7 @@ it('validates custom domain format', function (): void {
     $this->putJson(route('open.workspaces.save-custom-domains', $workspace), [
         'custom_domains' => ['invalid-domain']
     ])
-        ->assertStatus(422)
+        ->assertUnprocessable()
         ->assertJson([
             'message' => 'Invalid domain: invalid-domain',
         ]);
@@ -135,7 +135,7 @@ it('validates custom domain format', function (): void {
     $this->putJson(route('open.workspaces.save-custom-domains', $workspace), [
         'custom_domains' => ['https://example.com']
     ])
-        ->assertStatus(422)
+        ->assertUnprocessable()
         ->assertJson([
             'message' => 'Invalid domain: https://example.com',
         ]);
@@ -159,7 +159,7 @@ it('prevents duplicate custom domains across workspaces', function (): void {
     $this->putJson(route('open.workspaces.save-custom-domains', $workspace2), [
         'custom_domains' => ['example.com']
     ])
-        ->assertStatus(422)
+        ->assertUnprocessable()
         ->assertJson([
             'message' => 'The domain example.com is already in use by another workspace.',
         ]);
@@ -272,7 +272,7 @@ describe('Custom Code Settings', function (): void {
 
         $this->putJson(route('open.workspaces.save-custom-code-settings', $workspace), [
             'custom_code' => '<script>test</script>',
-        ])->assertStatus(402);
+        ])->assertPaymentRequired();
     });
 
     it('prevents pro users from saving custom code settings', function (): void {
@@ -286,7 +286,7 @@ describe('Custom Code Settings', function (): void {
 
         $this->putJson(route('open.workspaces.save-custom-code-settings', $workspace), [
             'custom_code' => '<script>test</script>',
-        ])->assertStatus(402);
+        ])->assertPaymentRequired();
     });
 
     it('validates custom CSS with CssOnlyRule', function (): void {
@@ -295,7 +295,7 @@ describe('Custom Code Settings', function (): void {
 
         $this->putJson(route('open.workspaces.save-custom-code-settings', $workspace), [
             'custom_css' => '<script>evil()</script>',
-        ])->assertStatus(422);
+        ])->assertUnprocessable();
     });
 
     it('allows nullable custom code and css', function (): void {
@@ -337,7 +337,7 @@ describe('Custom Code Settings', function (): void {
 
         $this->putJson(route('open.workspaces.save-custom-code-settings', $workspace), [
             'custom_code' => '<script>test</script>',
-        ])->assertStatus(403);
+        ])->assertForbidden();
     });
 });
 

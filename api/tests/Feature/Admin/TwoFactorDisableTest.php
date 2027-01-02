@@ -70,7 +70,7 @@ it('cannot disable 2FA for an admin user', function (): void {
             'user_id' => $user->id,
             'reason' => 'Attempting to disable admin 2FA',
         ])
-        ->assertStatus(400)
+        ->assertBadRequest()
         ->assertJson([
             'message' => 'You cannot disable 2FA for an admin.',
         ]);
@@ -88,7 +88,7 @@ it('returns error when 2FA is not enabled', function (): void {
             'user_id' => $user->id,
             'reason' => 'Test reason',
         ])
-        ->assertStatus(400)
+        ->assertBadRequest()
         ->assertJson([
             'message' => 'Two-factor authentication is not enabled.',
         ]);
@@ -102,7 +102,7 @@ it('requires reason to disable 2FA', function (): void {
         ->postJson('/moderator/disable-two-factor-authentication', [
             'user_id' => $user->id,
         ])
-        ->assertStatus(422)
+        ->assertUnprocessable()
         ->assertJsonValidationErrors(['reason']);
 });
 
@@ -113,6 +113,6 @@ it('requires user_id to disable 2FA', function (): void {
         ->postJson('/moderator/disable-two-factor-authentication', [
             'reason' => 'Test reason',
         ])
-        ->assertStatus(422)
+        ->assertUnprocessable()
         ->assertJsonValidationErrors(['user_id']);
 });

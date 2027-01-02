@@ -100,12 +100,12 @@ it('rolls back the password and every credential when revocation storage fails',
             $this->postJson('/password/reset', [
                 'email' => $user->email, 'token' => $resetToken,
                 'password' => 'Changed@12345', 'password_confirmation' => 'Changed@12345',
-            ])->assertStatus(500);
+            ])->assertInternalServerError();
         } else {
             $this->withToken($jwt)->patchJson('/settings/password', [
                 'current_password' => 'Abcd@1234',
                 'password' => 'Changed@12345', 'password_confirmation' => 'Changed@12345',
-            ])->assertStatus(500);
+            ])->assertInternalServerError();
         }
     } finally {
         DB::unprepared('DROP TRIGGER reject_access_revocation');

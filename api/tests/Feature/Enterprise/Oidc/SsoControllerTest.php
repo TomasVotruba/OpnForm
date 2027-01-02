@@ -191,7 +191,7 @@ describe('SsoController - Redirect', function (): void {
             'HTTP_X_FORWARDED_PROTO' => 'http',
         ]);
 
-        $response->assertStatus(400);
+        $response->assertBadRequest();
         $response->assertJson([
             'error' => 'HTTPS is required for OIDC authentication',
         ]);
@@ -227,7 +227,7 @@ describe('SsoController - Redirect', function (): void {
         // The callback must recognize the same forwarded HTTPS before validating state.
         $connection->options = ['require_state' => true];
         $this->getJson('http://localhost/auth/test-sso/callback', ['X-Forwarded-Proto' => 'https'])
-            ->assertStatus(400)
+            ->assertBadRequest()
             ->assertJson(['message' => 'Missing or invalid state. Please try again.']);
     });
 });
@@ -251,7 +251,7 @@ describe('SsoController - Rate limiting', function (): void {
         $this->postJson('http://localhost/auth/company-sso/redirect', [], [
             'X-Forwarded-Proto' => 'https',
             'X-Forwarded-For' => '198.51.100.31',
-        ])->assertStatus(429);
+        ])->assertTooManyRequests();
     });
 
     it('limits OIDC sign-in initiation per connection and returns the retry delay', function (): void {
@@ -265,7 +265,7 @@ describe('SsoController - Rate limiting', function (): void {
         $response = $this->postJson('/auth/company-sso/redirect');
 
         $retryAfter = (int) $response->headers->get('Retry-After');
-        $response->assertStatus(429)
+        $response->assertTooManyRequests()
             ->assertJson([
                 'error' => 'oidc_rate_limited',
                 'retry_after' => $retryAfter,
@@ -286,7 +286,7 @@ describe('SsoController - Rate limiting', function (): void {
         $this->getJson('/auth/company-sso/callback')->assertNotFound();
 
         $this->postJson('/auth/company-sso/redirect')->assertNotFound();
-        $this->postJson('/auth/company-sso/redirect')->assertStatus(429);
+        $this->postJson('/auth/company-sso/redirect')->assertTooManyRequests();
     });
 
     it('uses the forwarded client IP when the reverse proxy is explicitly trusted', function (): void {
@@ -312,7 +312,7 @@ describe('SsoController - Rate limiting', function (): void {
             'REMOTE_ADDR' => '192.0.2.30',
             'HTTP_X_FORWARDED_FOR' => '198.51.100.30',
         ]);
-        $this->postJson('/auth/company-sso/redirect')->assertStatus(429);
+        $this->postJson('/auth/company-sso/redirect')->assertTooManyRequests();
     });
 
     it('does not trust a forwarded client IP from an untrusted sender', function (): void {
@@ -332,7 +332,7 @@ describe('SsoController - Rate limiting', function (): void {
             'REMOTE_ADDR' => '192.0.2.41',
             'HTTP_X_FORWARDED_FOR' => '198.51.100.41',
         ]);
-        $this->postJson('/auth/company-sso/redirect')->assertStatus(429);
+        $this->postJson('/auth/company-sso/redirect')->assertTooManyRequests();
     });
 });
 
@@ -392,7 +392,7 @@ describe('SsoController - Get Options For Email', function (): void {
             'email' => 'invalid-email',
         ]);
 
-        $response->assertStatus(422);
+        $response->assertUnprocessable();
         $response->assertJsonValidationErrors(['email']);
     });
 
@@ -571,7 +571,7 @@ describe('SsoController - Callback', function (): void {
             'Accept' => 'application/json',
         ]);
 
-        $response->assertStatus(400);
+        $response->assertBadRequest();
         expect($response->json('message'))->toContain('Missing or invalid state');
     });
 
@@ -588,7 +588,7 @@ describe('SsoController - Callback', function (): void {
             'Accept' => 'application/json',
         ]);
 
-        $response->assertStatus(400);
+        $response->assertBadRequest();
         expect($response->json('message'))->toContain('Invalid state');
     });
 
@@ -605,7 +605,7 @@ describe('SsoController - Callback', function (): void {
             ...oidcVerifierHeaders('attacker-verifier'),
         ]);
 
-        $response->assertStatus(400);
+        $response->assertBadRequest();
         expect($response->json('message'))->toContain('Invalid state');
     });
 
@@ -622,7 +622,7 @@ describe('SsoController - Callback', function (): void {
             ...oidcVerifierHeaders('wrong-verifier'),
         ]);
 
-        $response->assertStatus(400);
+        $response->assertBadRequest();
         expect($response->json('message'))->toContain('Invalid state');
         expect(Cache::get("oidc_login_state:{$state}"))->not->toBeNull();
     });
@@ -644,7 +644,7 @@ describe('SsoController - Callback', function (): void {
             ...oidcVerifierHeaders($stateVerifier),
         ]);
 
-        $response->assertStatus(400);
+        $response->assertBadRequest();
         expect($response->json('message'))->toContain('Invalid state');
     });
 
@@ -661,7 +661,7 @@ describe('SsoController - Callback', function (): void {
             ...oidcVerifierHeaders($stateVerifier),
         ]);
 
-        $response->assertStatus(400);
+        $response->assertBadRequest();
         expect($response->json('message'))->toContain('Invalid state');
     });
 
@@ -817,7 +817,7 @@ describe('SsoController - Callback', function (): void {
             ...oidcVerifierHeaders($stateVerifier),
         ]);
 
-        $response->assertStatus(400);
+        $response->assertBadRequest();
         $response->assertJsonStructure([
             'message',
         ]);

@@ -71,7 +71,7 @@ it('returns 404 when updating role for a user outside the workspace', function (
         'user' => $outsideUser
     ]), [
         'role' => 'admin',
-    ])->assertStatus(404);
+    ])->assertNotFound();
 
     expect($this->workspace->users()->whereKey($outsideUser->id)->exists())->toBeFalse();
 });
@@ -98,7 +98,7 @@ it('returns 404 when removing a user outside the workspace', function (): void {
     $this->deleteJson(route('open.workspaces.users.remove', [
         'workspace' => $this->workspace,
         'user' => $outsideUser
-    ]))->assertStatus(404);
+    ]))->assertNotFound();
 
     expect($this->workspace->users()->whereKey($outsideUser->id)->exists())->toBeFalse();
 });
@@ -130,7 +130,7 @@ it('enforces appsumo license member limits when inviting users', function (): vo
         'email' => $newUser->email,
         'role' => 'user',
     ])
-        ->assertStatus(403)
+        ->assertForbidden()
         ->assertJson([
             'message' => 'You have reached the maximum number of users allowed with your license.',
         ]);

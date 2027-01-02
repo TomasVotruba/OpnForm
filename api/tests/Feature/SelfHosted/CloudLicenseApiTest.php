@@ -150,7 +150,7 @@ describe('POST /licenses/validate', function (): void {
     it('validates licenseKey is required', function (): void {
         $response = $this->postJson('/licenses/validate', []);
 
-        $response->assertStatus(422)
+        $response->assertUnprocessable()
             ->assertJsonValidationErrors(['licenseKey', 'instanceId']);
     });
 });
@@ -170,7 +170,7 @@ describe('GET /licenses/{licenseKey}', function (): void {
 
         $response = $this->getJson('/licenses/lic_showkey12345678901234567890123456');
 
-        $response->assertStatus(404);
+        $response->assertNotFound();
     });
 });
 
@@ -178,7 +178,7 @@ describe('POST /licenses/create', function (): void {
     it('validates required fields', function (): void {
         $response = $this->postJson('/licenses/create', []);
 
-        $response->assertStatus(422)
+        $response->assertUnprocessable()
             ->assertJsonValidationErrors(['billingEmail', 'plan', 'period']);
     });
 
@@ -189,7 +189,7 @@ describe('POST /licenses/create', function (): void {
             'period' => 'yearly',
         ]);
 
-        $response->assertStatus(422)
+        $response->assertUnprocessable()
             ->assertJsonValidationErrors(['plan']);
     });
 
@@ -200,7 +200,7 @@ describe('POST /licenses/create', function (): void {
             'period' => 'weekly',
         ]);
 
-        $response->assertStatus(422)
+        $response->assertUnprocessable()
             ->assertJsonValidationErrors(['period']);
     });
 
@@ -299,7 +299,7 @@ describe('POST /licenses/portal', function (): void {
             'licenseKey' => 'lic_expiredportalkey1234567890123456',
         ]);
 
-        $response->assertStatus(422)
+        $response->assertUnprocessable()
             ->assertJson([
                 'error' => 'License key is invalid or expired.',
             ]);
@@ -308,7 +308,7 @@ describe('POST /licenses/portal', function (): void {
     it('validates licenseKey is required', function (): void {
         $response = $this->postJson('/licenses/portal', []);
 
-        $response->assertStatus(422)
+        $response->assertUnprocessable()
             ->assertJsonValidationErrors(['licenseKey']);
     });
 });
@@ -319,7 +319,7 @@ describe('cloud license endpoints middleware', function (): void {
 
         $response = $this->json($method, $uri, $payload);
 
-        $response->assertStatus(404)
+        $response->assertNotFound()
             ->assertJson([
                 'error' => 'Only available on cloud instances.',
             ]);

@@ -23,7 +23,7 @@ describe('Invite listing authorization', function (): void {
         $this->actingAsUser($member);
 
         $this->getJson(route('open.workspaces.invites.index', $workspace))
-            ->assertStatus(403);
+            ->assertForbidden();
     });
 
     it('denies readonly role from listing invites', function (): void {
@@ -36,7 +36,7 @@ describe('Invite listing authorization', function (): void {
         $this->actingAsUser($readonly);
 
         $this->getJson(route('open.workspaces.invites.index', $workspace))
-            ->assertStatus(403);
+            ->assertForbidden();
     });
 
     it('allows admin token with workspaces-write ability to list invites', function (): void {
@@ -58,7 +58,7 @@ describe('Invite listing authorization', function (): void {
         Sanctum::actingAs($admin, ['workspace-users-read']);
 
         $this->getJson(route('open.workspaces.invites.index', $workspace))
-            ->assertStatus(403);
+            ->assertForbidden();
     });
 
     it('denies non-admin token with workspaces-write ability from listing invites', function (): void {
@@ -71,7 +71,7 @@ describe('Invite listing authorization', function (): void {
         Sanctum::actingAs($member, ['workspaces-write']);
 
         $this->getJson(route('open.workspaces.invites.index', $workspace))
-            ->assertStatus(403);
+            ->assertForbidden();
     });
 });
 

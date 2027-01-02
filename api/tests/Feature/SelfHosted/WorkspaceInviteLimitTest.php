@@ -38,7 +38,7 @@ describe('self-hosted invite limits without license', function (): void {
             ['email' => 'user3@example.com', 'role' => 'user']
         );
 
-        $response->assertStatus(403);
+        $response->assertForbidden();
     });
 
     it('blocks invites in another workspace when the instance free seats are already reserved', function (): void {
@@ -58,7 +58,7 @@ describe('self-hosted invite limits without license', function (): void {
             ['email' => 'another@example.com', 'role' => 'user']
         );
 
-        $response->assertStatus(403);
+        $response->assertForbidden();
     });
 
     it('does not count expired pending invites toward the instance free seats', function (): void {
@@ -108,7 +108,7 @@ describe('self-hosted invite limits without license', function (): void {
             ['email' => 'user3@example.com', 'role' => 'user']
         );
 
-        $response->assertStatus(403);
+        $response->assertForbidden();
     });
 
     it('allows adding an existing instance user to another workspace at the free seat limit', function (): void {
@@ -236,6 +236,6 @@ describe('self-hosted invite with expired license', function (): void {
             ['email' => 'user4@example.com', 'role' => 'user']
         );
 
-        $response->assertStatus(403);
+        $response->assertForbidden();
     });
 });

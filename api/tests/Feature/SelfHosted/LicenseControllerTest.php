@@ -52,7 +52,7 @@ describe('POST /settings/license/activate', function (): void {
             'license_key' => 'lic_invalidkey1234567890abcdef123456',
         ]);
 
-        $response->assertStatus(422)
+        $response->assertUnprocessable()
             ->assertJson([
                 'status' => 'expired',
                 'message' => 'License key is invalid or expired. Please check your key and try again.',
@@ -72,7 +72,7 @@ describe('POST /settings/license/activate', function (): void {
             'license_key' => 'lic_reusedkey1234567890abcdef123456',
         ]);
 
-        $response->assertStatus(422)
+        $response->assertUnprocessable()
             ->assertJson([
                 'status' => 'activation_limit_reached',
                 'message' => 'This license key is already activated on another self-hosted instance. Contact support to reset it.',
@@ -82,7 +82,7 @@ describe('POST /settings/license/activate', function (): void {
     it('validates license_key is required', function (): void {
         $response = $this->postJson('/settings/license/activate', []);
 
-        $response->assertStatus(422)
+        $response->assertUnprocessable()
             ->assertJsonValidationErrors(['license_key']);
     });
 
@@ -91,7 +91,7 @@ describe('POST /settings/license/activate', function (): void {
             'license_key' => 'short',
         ]);
 
-        $response->assertStatus(422)
+        $response->assertUnprocessable()
             ->assertJsonValidationErrors(['license_key']);
     });
 
@@ -102,7 +102,7 @@ describe('POST /settings/license/activate', function (): void {
             'license_key' => 'lic_testkey1234567890abcdef12345678',
         ]);
 
-        $response->assertStatus(401);
+        $response->assertUnauthorized();
     });
 
     it('requires a workspace admin', function (): void {
@@ -114,7 +114,7 @@ describe('POST /settings/license/activate', function (): void {
             'license_key' => 'lic_testkey1234567890abcdef12345678',
         ]);
 
-        $response->assertStatus(403);
+        $response->assertForbidden();
     });
 
     it('requires a workspace admin for every license management endpoint', function (string $method, string $uri, array $payload = []): void {
@@ -124,7 +124,7 @@ describe('POST /settings/license/activate', function (): void {
 
         $response = $this->json($method, $uri, $payload);
 
-        $response->assertStatus(403);
+        $response->assertForbidden();
     })->with([
         'status' => ['GET', '/settings/license/status'],
         'activate' => ['POST', '/settings/license/activate', [
@@ -139,7 +139,7 @@ describe('POST /settings/license/activate', function (): void {
 
         $response = $this->json($method, $uri, $payload);
 
-        $response->assertStatus(404)
+        $response->assertNotFound()
             ->assertJson([
                 'error' => 'Only available on self-hosted instances.',
             ]);

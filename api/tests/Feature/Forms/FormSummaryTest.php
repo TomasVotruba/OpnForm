@@ -326,7 +326,7 @@ describe('Form Summary', function (): void {
         $this->actingAsGuest();
 
         $this->getJson(route('open.workspaces.form.summary', [$this->workspace, $this->form]))
-            ->assertStatus(401);
+            ->assertUnauthorized();
     });
 
     it('requires authorization to view form', function (): void {
@@ -336,7 +336,7 @@ describe('Form Summary', function (): void {
 
         // Try to access other user's form
         $this->getJson(route('open.workspaces.form.summary', [$otherWorkspace, $otherForm]))
-            ->assertStatus(402);
+            ->assertPaymentRequired();
     });
 
     it('returns 404 when workspace and form do not match on summary endpoints', function (): void {
@@ -346,13 +346,13 @@ describe('Form Summary', function (): void {
         $nameProperty = collect($formInWorkspaceA->properties)->firstWhere('name', 'Name');
 
         $this->getJson(route('open.workspaces.form.summary', [$workspaceB, $formInWorkspaceA]))
-            ->assertStatus(404);
+            ->assertNotFound();
 
         $this->getJson(route('open.workspaces.form.summary.field-values', [
             $workspaceB,
             $formInWorkspaceA,
             $nameProperty['id'],
-        ]))->assertStatus(404);
+        ]))->assertNotFound();
     });
 });
 
@@ -507,7 +507,7 @@ describe('Form Summary Field Values (Load More)', function (): void {
             $this->form,
             'non-existent-field-id',
         ]))
-            ->assertStatus(404)
+            ->assertNotFound()
             ->assertJson(['error' => 'Field not found']);
     });
 
@@ -551,13 +551,13 @@ describe('Form Summary Request Validation', function (): void {
 
     it('validates date_from must be before date_to', function (): void {
         $this->getJson(route('open.workspaces.form.summary', [$this->workspace, $this->form]) . '?date_from=2024-01-10&date_to=2024-01-05')
-            ->assertStatus(422)
+            ->assertUnprocessable()
             ->assertJsonValidationErrors(['date_from']);
     });
 
     it('validates status must be valid option', function (): void {
         $this->getJson(route('open.workspaces.form.summary', [$this->workspace, $this->form]) . '?status=invalid')
-            ->assertStatus(422)
+            ->assertUnprocessable()
             ->assertJsonValidationErrors(['status']);
     });
 
@@ -569,7 +569,7 @@ describe('Form Summary Request Validation', function (): void {
             $this->form,
             $nameProperty['id'],
         ]) . '?offset=-1')
-            ->assertStatus(422)
+            ->assertUnprocessable()
             ->assertJsonValidationErrors(['offset']);
     });
 });
@@ -581,7 +581,7 @@ describe('Form Summary Plan Gating', function (): void {
         $form = $this->createForm($user, $workspace);
 
         $this->getJson(route('open.workspaces.form.summary', [$workspace, $form]))
-            ->assertStatus(402)
+            ->assertPaymentRequired()
             ->assertJson(['required_tier' => 'pro']);
     });
 

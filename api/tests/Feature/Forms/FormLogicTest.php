@@ -103,7 +103,7 @@ it('create form with multi select logic', function (): void {
     // Should submit form
     $forData = ['93ea3198-353f-440b-8dc9-2ac9a7bee124' => ['One']];
     $this->postJson(route('forms.answer', $form->slug), $forData)
-        ->assertStatus(422)
+        ->assertUnprocessable()
         ->assertJson([
             'message' => 'The Name field is required.',
             'errors' => [
@@ -172,7 +172,7 @@ it('preserves multi-select values during validation with logic conditions', func
     $response = $this->postJson(route('forms.answer', $form->slug), $formData);
 
     // The validation should fail because text_field is required when Option 1 is selected
-    $response->assertStatus(422)
+    $response->assertUnprocessable()
         ->assertJson([
             'message' => 'The Text Field field is required.',
             'errors' => [
@@ -330,7 +330,7 @@ it('preserves multi-select values when building validation rules', function (): 
     $response = $this->postJson(route('forms.answer', $form->slug), $formData);
 
     // Should fail because Additional Days is required when Ashkelon Run is selected
-    $response->assertStatus(422)
+    $response->assertUnprocessable()
         ->assertJson([
             'errors' => [
                 '72565901-c345-427a-b988-0ce3de9ad9f4' => ['The Additional Days field is required.']
@@ -429,7 +429,7 @@ it('can not submit form with failed regex validation condition', function (): vo
     $formData = $this->generateFormSubmissionData($form, $submissionData);
 
     $this->postJson(route('forms.answer', $form->slug), $formData)
-        ->assertStatus(422)
+        ->assertUnprocessable()
         ->assertJson([
             'message' => $validationMessage,
         ]);
@@ -526,7 +526,7 @@ it('handles invalid regex patterns gracefully', function (): void {
     $formData = $this->generateFormSubmissionData($form, $submissionData);
 
     $this->postJson(route('forms.answer', $form->slug), $formData)
-        ->assertStatus(422)
+        ->assertUnprocessable()
         ->assertJson([
             'message' => $validationMessage,
         ]);
@@ -585,7 +585,7 @@ it('skips validation for fields hidden by logic conditions', function (): void {
     // Test when field should be visible (email is not empty)
     $formData = ['email_field' => 'test@example.com'];
     $this->postJson(route('forms.answer', $form->slug), $formData)
-        ->assertStatus(422)
+        ->assertUnprocessable()
         ->assertJson([
             'message' => 'The Name field is required.',
             'errors' => [
@@ -636,7 +636,7 @@ it('cannot submit form with failed exists_in_submissions validation condition', 
     $formData = [$targetField['id'] => 'existing@test.com'];
 
     $this->postJson(route('forms.answer', $form->slug), $formData)
-        ->assertStatus(422)
+        ->assertUnprocessable()
         ->assertJson([
             'message' => $validationMessage,
         ]);
@@ -689,7 +689,7 @@ it('cannot submit form with failed does_not_exist_in_submissions validation cond
         ]);
 
     $this->postJson(route('forms.answer', $form->slug), $formData)
-        ->assertStatus(422)
+        ->assertUnprocessable()
         ->assertJson([
             'message' => $validationMessage,
         ]);
@@ -800,7 +800,7 @@ it('cannot submit form with at_least_x_days_ago date logic when required field i
     ];
 
     $this->postJson(route('forms.answer', $form->slug), $formData)
-        ->assertStatus(422)
+        ->assertUnprocessable()
         ->assertJson([
             'message' => 'The Name field is required.',
             'errors' => [
@@ -916,7 +916,7 @@ it('cannot submit form with at_least_x_days_from_now date logic when required fi
     ];
 
     $this->postJson(route('forms.answer', $form->slug), $formData)
-        ->assertStatus(422)
+        ->assertUnprocessable()
         ->assertJson([
             'message' => 'The Name field is required.',
             'errors' => [

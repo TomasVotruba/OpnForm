@@ -49,7 +49,7 @@ it('can not submit form without password for guest user', function (): void {
     $this->actingAsGuest();
 
     $this->postJson(route('forms.answer', $this->form->slug), $this->formData)
-        ->assertStatus(403)
+        ->assertForbidden()
         ->assertJson([
             'status' => 'Unauthorized',
             'message' => 'Form is protected.',
@@ -61,7 +61,7 @@ it('can not submit form with wrong password for guest user', function (): void {
 
     $this->withHeaders(['form-password' => hash('sha256', 'WRONGPASSWORD')])
         ->postJson(route('forms.answer', $this->form->slug), $this->formData)
-        ->assertStatus(403)
+        ->assertForbidden()
         ->assertJson([
             'status' => 'Unauthorized',
             'message' => 'Form is protected.',

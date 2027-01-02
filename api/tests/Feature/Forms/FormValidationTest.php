@@ -61,7 +61,7 @@ it('cannot submit form with duplicate value when does_not_exist_in_submissions v
         'select_field' => 'United States'
     ];
     $this->postJson(route('forms.answer', $form->slug), $formData)
-        ->assertStatus(422)
+        ->assertUnprocessable()
         ->assertJson([
             'message' => 'This country has already been selected',
         ]);
@@ -120,7 +120,7 @@ it('cannot submit form with duplicate value when does_not_exist_in_submissions v
     // Now try to submit the same date - should fail validation because date already exists
     $formData = ['date_field' => $testDate];
     $this->postJson(route('forms.answer', $form->slug), $formData)
-        ->assertStatus(422)
+        ->assertUnprocessable()
         ->assertJson([
             'message' => 'This date has already been used',
         ]);
@@ -184,7 +184,7 @@ it('cannot submit form with duplicate value when does_not_exist_in_submissions v
     // Now try to submit the same values - should fail validation because values already exist
     $formData = ['multi_select_field' => ['Sports', 'Music']];
     $this->postJson(route('forms.answer', $form->slug), $formData)
-        ->assertStatus(422)
+        ->assertUnprocessable()
         ->assertJson([
             'message' => 'These interests have already been selected',
         ]);
@@ -241,7 +241,7 @@ it('cannot submit form with duplicate value when does_not_exist_in_submissions v
     // Now try to submit the same rating - should fail validation because rating already exists
     $formData = ['rating_field' => 5];
     $this->postJson(route('forms.answer', $form->slug), $formData)
-        ->assertStatus(422)
+        ->assertUnprocessable()
         ->assertJson([
             'message' => 'This rating value already exists',
         ]);
@@ -298,7 +298,7 @@ it('cannot submit form with duplicate value when does_not_exist_in_submissions v
     // Now try to submit the same scale value - should fail validation because it already exists
     $formData = ['scale_field' => 7];
     $this->postJson(route('forms.answer', $form->slug), $formData)
-        ->assertStatus(422)
+        ->assertUnprocessable()
         ->assertJson([
             'message' => 'This scale value already exists',
         ]);
@@ -355,7 +355,7 @@ it('cannot submit form with duplicate value when does_not_exist_in_submissions v
     // Now try to submit the same slider value - should fail validation because it already exists
     $formData = ['slider_field' => 50];
     $this->postJson(route('forms.answer', $form->slug), $formData)
-        ->assertStatus(422)
+        ->assertUnprocessable()
         ->assertJson([
             'message' => 'This slider value already exists',
         ]);
@@ -483,7 +483,7 @@ it('cannot submit form with duplicate value when does_not_exist_in_submissions v
     ];
     $formData = $this->generateFormSubmissionData($form, $submissionData);
     $this->postJson(route('forms.answer', $form->slug), $formData)
-        ->assertStatus(422)
+        ->assertUnprocessable()
         ->assertJson([
             'message' => 'This matrix value already exists',
         ]);

@@ -41,7 +41,7 @@ it('rejects unsupported, non-string, and oversized attribution values', function
     $payload['tracking_parameters'] = $trackingParameters;
 
     $this->postJson(route('forms.answer', $form->slug), $payload)
-        ->assertStatus(422)
+        ->assertUnprocessable()
         ->assertJsonValidationErrors([$errorKey]);
 })->with([
     'unsupported key' => [['secret_token' => 'do-not-store'], 'tracking_parameters'],

@@ -14,7 +14,7 @@ describe('Workspace admin-only endpoints', function (): void {
 
         $this->putJson(route('open.workspaces.save-custom-domains', $workspace), [
             'custom_domains' => ['example.com']
-        ])->assertStatus(403);
+        ])->assertForbidden();
     });
 
     it('allows admins to update custom domains', function (): void {
@@ -42,7 +42,7 @@ describe('Workspace admin-only endpoints', function (): void {
             'port' => '587',
             'username' => 'user',
             'password' => 'secret',
-        ])->assertStatus(403);
+        ])->assertForbidden();
     });
 
     it('allows admins to update email settings', function (): void {

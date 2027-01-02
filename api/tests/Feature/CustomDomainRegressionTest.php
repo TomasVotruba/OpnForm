@@ -27,7 +27,7 @@ it('keeps domain reservations global when a request comes from a custom domain',
 
     $this->withHeader('x-custom-domain', 'alpha.example.com')
         ->putJson(route('open.workspaces.save-custom-domains', $this->workspace), ['custom_domains' => ['forms.example.com']])
-        ->assertStatus(422)->assertJsonValidationErrors('custom_domains');
+        ->assertUnprocessable()->assertJsonValidationErrors('custom_domains');
 
     expect($scopeWasApplied)->toBeTrue();
     expect($otherWorkspace->newQuery()->whereKey($otherWorkspace->id)->exists())->toBeTrue();

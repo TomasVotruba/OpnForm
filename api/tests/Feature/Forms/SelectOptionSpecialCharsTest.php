@@ -287,7 +287,7 @@ describe('select options with special characters', function (): void {
         ]);
 
         $this->postJson(route('forms.answer', $this->form->slug), $formData)
-            ->assertStatus(422);
+            ->assertUnprocessable();
     });
 
     it('can submit select option containing carriage return', function (): void {

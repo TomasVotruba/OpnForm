@@ -173,7 +173,7 @@ test('cannot create an integration with a private hook url', function (): void {
         'form_id' => $form->id,
         'hookUrl' => 'https://169.254.169.254/latest/meta-data/'
     ])
-        ->assertStatus(422)
+        ->assertUnprocessable()
         ->assertJsonValidationErrors('hookUrl');
 
     assertDatabaseCount('form_integrations', 0);

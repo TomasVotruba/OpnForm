@@ -42,7 +42,7 @@ describe('OAuth Controller Integration', function (): void {
             // Missing intent
         ]);
 
-        $response->assertStatus(422);
+        $response->assertUnprocessable();
     });
 
     it('validates intent values', function (): void {
@@ -50,7 +50,7 @@ describe('OAuth Controller Integration', function (): void {
             'intent' => 'invalid_intent'
         ]);
 
-        $response->assertStatus(422);
+        $response->assertUnprocessable();
     });
 
     it('handles OAuth redirect with invite token', function (): void {
@@ -74,7 +74,7 @@ describe('OAuth Controller Integration', function (): void {
             'invite_token' => 'invalid_token'
         ]);
 
-        $response->assertStatus(400);
+        $response->assertBadRequest();
     });
 
     it('localizes invalid and expired invitations in Google authentication', function (string $path, bool $expired): void {
@@ -85,7 +85,7 @@ describe('OAuth Controller Integration', function (): void {
 
         $this->withHeader('Accept-Language', 'fr')
             ->postJson($path, ['intent' => 'auth', 'invite_token' => $token])
-            ->assertStatus(400)
+            ->assertBadRequest()
             ->assertJson([
                 'error' => $expired ? 'invite_expired' : 'invite_invalid',
                 'message' => $expired
@@ -106,7 +106,7 @@ describe('OAuth Controller Integration', function (): void {
             'intent' => 'integration'
         ]);
 
-        $response->assertStatus(401);
+        $response->assertUnauthorized();
     });
 
     it('requires authentication for forms_import intent', function (): void {
@@ -116,7 +116,7 @@ describe('OAuth Controller Integration', function (): void {
             'intent' => 'forms_import'
         ]);
 
-        $response->assertStatus(401);
+        $response->assertUnauthorized();
     });
 
     it('allows integration intent for authenticated user', function (): void {
@@ -175,7 +175,7 @@ describe('Widget OAuth Flow', function (): void {
             // Missing required parameters
         ]);
 
-        $response->assertStatus(422);
+        $response->assertUnprocessable();
     });
 
     it('requires intent parameter for widget callback', function (): void {
@@ -184,7 +184,7 @@ describe('Widget OAuth Flow', function (): void {
             // Missing intent
         ]);
 
-        $response->assertStatus(422);
+        $response->assertUnprocessable();
     });
 
     it('validates intent parameter for widget callback', function (): void {
@@ -193,7 +193,7 @@ describe('Widget OAuth Flow', function (): void {
             'intent' => 'invalid_intent'
         ]);
 
-        $response->assertStatus(422);
+        $response->assertUnprocessable();
     });
 });
 

@@ -47,14 +47,14 @@ it('rejects import with missing URL', function (): void {
     $this->postJson(route('open.forms.import'), [
         'source' => 'typeform',
         'import_data' => [],
-    ])->assertStatus(422);
+    ])->assertUnprocessable();
 });
 
 it('rejects import with unsupported source', function (): void {
     $this->postJson(route('open.forms.import'), [
         'source' => 'notion',
         'import_data' => ['url' => 'https://notion.so/form/abc'],
-    ])->assertStatus(422);
+    ])->assertUnprocessable();
 });
 
 it('allows unauthenticated URL-based import requests', function (): void {
@@ -78,7 +78,7 @@ it('rejects unauthenticated Google Forms import requests', function (): void {
             'url' => 'https://docs.google.com/forms/d/1abc123/edit',
             'oauth_provider_id' => $provider->id,
         ],
-    ])->assertStatus(401);
+    ])->assertUnauthorized();
 });
 
 // ---------------------------------------------------------------------------
@@ -1150,7 +1150,7 @@ describe('Google Forms controller flow', function (): void {
         $this->postJson(route('open.forms.import'), [
             'source' => 'google_forms',
             'import_data' => ['url' => 'https://docs.google.com/forms/d/1abc123/edit'],
-        ])->assertStatus(422);
+        ])->assertUnprocessable();
     });
 });
 

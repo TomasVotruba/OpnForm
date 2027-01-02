@@ -55,7 +55,7 @@ it('blocks third email change within an hour', function (): void {
         'email' => 'third@example.com',
         'current_password' => 'Abcd@1234',
     ]);
-    $response->assertStatus(429)
+    $response->assertTooManyRequests()
         ->assertJson([
             'message' => 'Too Many Attempts.'
         ]);
@@ -112,7 +112,7 @@ it('resets throttle counter after one hour', function (): void {
         'email' => 'third@example.com',
         'current_password' => 'Abcd@1234',
     ]);
-    $response->assertStatus(429);
+    $response->assertTooManyRequests();
 
     $this->travel(1)->hours();
 

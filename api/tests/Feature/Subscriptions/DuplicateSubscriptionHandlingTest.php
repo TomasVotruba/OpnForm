@@ -141,7 +141,7 @@ it('blocks checkout when a user already has an active subscription', function ()
         'plan' => 'monthly',
     ]));
 
-    $response->assertStatus(400)->assertJson([
+    $response->assertBadRequest()->assertJson([
         'type' => 'error',
         'message' => 'You already have an active subscription.',
     ]);
@@ -163,7 +163,7 @@ it('blocks checkout while another checkout creation is already in progress', fun
             'plan' => 'monthly',
         ]));
 
-        $response->assertStatus(429)->assertJson([
+        $response->assertTooManyRequests()->assertJson([
             'type' => 'error',
             'message' => 'A checkout session is already being created. Please retry in a few seconds.',
         ]);

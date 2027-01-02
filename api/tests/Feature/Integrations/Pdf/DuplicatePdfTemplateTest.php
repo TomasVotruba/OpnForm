@@ -146,7 +146,7 @@ it('cleans up the copied file when creating the database record fails', function
             throw new RuntimeException('Simulated database failure');
         }
     });
-    $this->postJson($this->endpoint, ['target_form_id' => $this->sourceForm->id, 'name' => 'Failed copy'])->assertStatus(500);
+    $this->postJson($this->endpoint, ['target_form_id' => $this->sourceForm->id, 'name' => 'Failed copy'])->assertInternalServerError();
     expect(PdfTemplate::count())->toBe(1);
     expect(Storage::allFiles())->toBe([$this->sourceTemplate->file_path]);
 });

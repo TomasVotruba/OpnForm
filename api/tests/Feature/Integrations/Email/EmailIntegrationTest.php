@@ -39,7 +39,7 @@ test('free user can create one email integration to their own email', function (
         ]
     ]);
 
-    $response->assertStatus(422)
+    $response->assertUnprocessable()
         ->assertJsonValidationErrors(['data.send_to']);
 });
 
@@ -60,7 +60,7 @@ test('free user cannot send to other email addresses', function (): void {
         ]
     ]);
 
-    $response->assertStatus(422)
+    $response->assertUnprocessable()
         ->assertJsonValidationErrors(['data.send_to']);
 
     // Check that the error message contains the expected text with user's email
@@ -125,7 +125,7 @@ test('free user cannot add multiple emails', function (): void {
         ]
     ]);
 
-    $response->assertStatus(422)
+    $response->assertUnprocessable()
         ->assertJsonValidationErrors(['data.send_to'])
         ->assertJson([
             'errors' => [
@@ -190,7 +190,7 @@ test('pro user cannot attach more than allowed pdf templates', function (): void
         ],
     ]);
 
-    $response->assertStatus(422)->assertJsonValidationErrors(['data.pdf_template_ids']);
+    $response->assertUnprocessable()->assertJsonValidationErrors(['data.pdf_template_ids']);
 });
 
 test('free user can update their single email integration to their own email', function (): void {
@@ -268,7 +268,7 @@ test('free user cannot update integration to other email addresses', function ()
         ]
     ]);
 
-    $response->assertStatus(422)
+    $response->assertUnprocessable()
         ->assertJsonValidationErrors(['data.send_to']);
 
     // Check that the error message contains the expected text with user's email
@@ -368,7 +368,7 @@ test('pro user email integration validates appearance settings format', function
         ],
     ]);
 
-    $response->assertStatus(422)
+    $response->assertUnprocessable()
         ->assertJsonValidationErrors(['data.logo_url'])
         ->assertJsonValidationErrors(['data.font_color']);
 });

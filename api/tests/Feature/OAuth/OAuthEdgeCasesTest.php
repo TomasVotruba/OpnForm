@@ -19,7 +19,7 @@ describe('OAuth Request Validation Edge Cases', function (): void {
             'intent' => ''
         ]);
 
-        $response->assertStatus(422);
+        $response->assertUnprocessable();
     });
 
     it('handles null intent parameter', function (): void {
@@ -27,7 +27,7 @@ describe('OAuth Request Validation Edge Cases', function (): void {
             'intent' => null
         ]);
 
-        $response->assertStatus(422);
+        $response->assertUnprocessable();
     });
 
     it('handles malformed invite tokens', function (): void {
@@ -52,7 +52,7 @@ describe('OAuth Request Validation Edge Cases', function (): void {
             'intent' => 'auth'
         ]);
 
-        $response->assertStatus(400);
+        $response->assertBadRequest();
     });
 });
 
@@ -67,7 +67,7 @@ describe('Invite Token Edge Cases', function (): void {
             'invite_token' => 'expired_token'
         ]);
 
-        $response->assertStatus(400);
+        $response->assertBadRequest();
     });
 
     it('handles already accepted invite token', function (): void {
@@ -80,7 +80,7 @@ describe('Invite Token Edge Cases', function (): void {
             'invite_token' => 'accepted_token'
         ]);
 
-        $response->assertStatus(400);
+        $response->assertBadRequest();
     });
 
     it('handles invite token that does not exist', function (): void {
@@ -89,7 +89,7 @@ describe('Invite Token Edge Cases', function (): void {
             'invite_token' => 'nonexistent_token'
         ]);
 
-        $response->assertStatus(400);
+        $response->assertBadRequest();
     });
 });
 
@@ -159,7 +159,7 @@ describe('Data Validation Edge Cases', function (): void {
             // Missing intent parameter
         ]);
 
-        $response->assertStatus(422);
+        $response->assertUnprocessable();
     });
 
     it('handles extra unexpected parameters', function (): void {

@@ -46,13 +46,13 @@ it('preserves legacy AWS S3 signing when no custom endpoint is configured', func
 it('fails before signing when no bucket is configured', function (): void {
     config()->set('filesystems.disks.s3.bucket', null);
 
-    $this->postJson('/vapor/signed-storage-url')->assertStatus(503);
+    $this->postJson('/vapor/signed-storage-url')->assertServiceUnavailable();
 });
 
 it('fails before signing when the configured disk is not an S3 adapter', function (): void {
     Storage::fake('s3');
 
-    $this->postJson('/vapor/signed-storage-url')->assertStatus(503);
+    $this->postJson('/vapor/signed-storage-url')->assertServiceUnavailable();
 });
 
 it('rejects a different or malformed bucket before signing an anonymous upload', function ($bucket): void {

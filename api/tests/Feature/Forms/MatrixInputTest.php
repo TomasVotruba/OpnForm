@@ -105,7 +105,7 @@ it('cannot submit form with invalid matrix input', function (): void {
     $formData = $this->generateFormSubmissionData($form, $submissionData);
 
     $this->postJson(route('forms.answer', $form->slug), $formData)
-        ->assertStatus(422)
+        ->assertUnprocessable()
         ->assertJson([
             'message' => "Invalid value 'Invalid Column' for row 'Row 2'.",
             'errors' => [
@@ -171,7 +171,7 @@ it('cannot submit form with required matrix input left empty', function (): void
     $formData = $this->generateFormSubmissionData($form, $submissionData);
 
     $this->postJson(route('forms.answer', $form->slug), $formData)
-        ->assertStatus(422)
+        ->assertUnprocessable()
         ->assertJson([
             'message' => 'The Matrix Question field is required.',
             'errors' => [
@@ -214,7 +214,7 @@ it('can validate matrix input with precognition', function (): void {
     ])
         ->postJson(route('forms.answer', $form->slug), $formData);
 
-    $response->assertStatus(422)
+    $response->assertUnprocessable()
         ->assertJson([
             'errors' => [
                 'matrix_field' => [

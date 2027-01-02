@@ -90,7 +90,7 @@ describe('OidcLinkController', function (): void {
             return $channels === ['mail'] && str_contains(implode(' ', $mail->introLines), $connection->domain);
         });
 
-        $this->postJson('/auth/oidc/link', ['link_token' => $linkToken])->assertStatus(410);
+        $this->postJson('/auth/oidc/link', ['link_token' => $linkToken])->assertGone();
         $anotherToken = app(OidcLinkService::class)->createLinkToken($connection->id, 'sub-123', $user->email, []);
         $this->postJson('/auth/oidc/link', ['link_token' => $anotherToken])->assertOk();
         Notification::assertCount(1);
@@ -141,7 +141,7 @@ describe('OidcLinkController', function (): void {
             'link_token' => 'missing-token',
         ]);
 
-        $response->assertStatus(410);
+        $response->assertGone();
         $response->assertJson([
             'error' => 'oidc_link_expired',
         ]);
@@ -162,7 +162,7 @@ describe('OidcLinkController', function (): void {
             'link_token' => $linkToken,
         ]);
 
-        $response->assertStatus(403);
+        $response->assertForbidden();
         $response->assertJson([
             'error' => 'oidc_link_email_mismatch',
         ]);
@@ -191,7 +191,7 @@ describe('OidcLinkController', function (): void {
             'link_token' => $linkToken,
         ]);
 
-        $response->assertStatus(409);
+        $response->assertConflict();
         $response->assertJson([
             'error' => 'oidc_link_already_linked',
         ]);

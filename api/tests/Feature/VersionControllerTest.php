@@ -50,7 +50,7 @@ it('cannot list versions for unauthorized form', function (): void {
     $form = $this->createForm($otherUser, $workspace);
 
     $this->getJson(route('versions.index', ['model_type' => 'form', 'id' => $form->id]))
-        ->assertStatus(403);
+        ->assertForbidden();
 });
 
 it('returns error for invalid model type', function (): void {
@@ -58,7 +58,7 @@ it('returns error for invalid model type', function (): void {
 
     // Invalid model type returns 400 (abort_unless check)
     $this->getJson(route('versions.index', ['model_type' => 'invalid', 'id' => 1]))
-        ->assertStatus(400);
+        ->assertBadRequest();
 });
 
 it('cannot restore version as free user - requires business', function (): void {
@@ -72,7 +72,7 @@ it('cannot restore version as free user - requires business', function (): void 
     $version = $form->versions()->latest()->first();
 
     $this->postJson(route('versions.restore', ['versionId' => $version->version_id]))
-        ->assertStatus(402)
+        ->assertPaymentRequired()
         ->assertJson(['required_tier' => 'business']);
 });
 
@@ -87,7 +87,7 @@ it('cannot restore version as pro user - requires business', function (): void {
     $version = $form->versions()->latest()->first();
 
     $this->postJson(route('versions.restore', ['versionId' => $version->version_id]))
-        ->assertStatus(402)
+        ->assertPaymentRequired()
         ->assertJson(['required_tier' => 'business']);
 });
 
@@ -107,7 +107,7 @@ it('cannot restore version for unauthorized form', function (): void {
 
     // Pro user should not be able to restore another user's form version
     $this->postJson(route('versions.restore', ['versionId' => $version->version_id]))
-        ->assertStatus(402)
+        ->assertPaymentRequired()
         ->assertJson(['required_tier' => 'business']);
 });
 
@@ -115,14 +115,14 @@ it('cannot restore non-existent version', function (): void {
     $user = $this->actingAsBusinessUser();
 
     $this->postJson(route('versions.restore', ['versionId' => 99999]))
-        ->assertStatus(404);
+        ->assertNotFound();
 });
 
 it('returns 404 for non-existent form versions', function (): void {
     $user = $this->actingAsUser();
 
     $this->getJson(route('versions.index', ['model_type' => 'form', 'id' => 99999]))
-        ->assertStatus(404);
+        ->assertNotFound();
 });
 
 it('version resource includes user data when available', function (): void {

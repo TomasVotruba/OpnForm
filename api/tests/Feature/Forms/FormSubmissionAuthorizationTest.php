@@ -11,7 +11,7 @@ it('rejects destroyMulti submission ids that do not belong to the target form', 
 
     $this->postJson(route('open.forms.submissions.destroy-multi', $formA), [
         'submissionIds' => [$ownSubmission->id, $foreignSubmission->id],
-    ])->assertStatus(422)
+    ])->assertUnprocessable()
         ->assertJsonValidationErrors(['submissionIds.1']);
 
     expect($formA->submissions()->sole()->id)->toBe($ownSubmission->id)

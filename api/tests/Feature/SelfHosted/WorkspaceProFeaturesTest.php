@@ -54,7 +54,7 @@ describe('custom SMTP / email settings', function (): void {
             $validEmailPayload,
         );
 
-        $response->assertStatus(403);
+        $response->assertForbidden();
     });
 
     it('blocks email settings with license missing custom_smtp feature', function () use (&$validEmailPayload): void {
@@ -65,7 +65,7 @@ describe('custom SMTP / email settings', function (): void {
             $validEmailPayload,
         );
 
-        $response->assertStatus(403);
+        $response->assertForbidden();
     });
 
     it('allows email settings with license having custom_smtp feature', function () use (&$validEmailPayload): void {
@@ -103,7 +103,7 @@ describe('custom code and CSS settings', function (): void {
             ['custom_code' => '<script>console.log("hello")</script>'],
         );
 
-        $response->assertStatus(403);
+        $response->assertForbidden();
     });
 
     it('blocks custom CSS without license', function (): void {
@@ -112,7 +112,7 @@ describe('custom code and CSS settings', function (): void {
             ['custom_css' => 'body { color: red; }'],
         );
 
-        $response->assertStatus(403);
+        $response->assertForbidden();
     });
 
     it('blocks custom code with license missing custom_code feature', function (): void {
@@ -123,7 +123,7 @@ describe('custom code and CSS settings', function (): void {
             ['custom_code' => '<script>console.log("hello")</script>'],
         );
 
-        $response->assertStatus(403);
+        $response->assertForbidden();
     });
 
     it('blocks custom code with whitelabel license only', function (): void {
@@ -134,7 +134,7 @@ describe('custom code and CSS settings', function (): void {
             ['custom_code' => '<script>console.log("hello")</script>'],
         );
 
-        $response->assertStatus(403);
+        $response->assertForbidden();
     });
 
     it('allows custom code with license having custom_code feature', function (): void {

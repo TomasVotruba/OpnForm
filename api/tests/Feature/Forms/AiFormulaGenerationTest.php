@@ -68,7 +68,7 @@ describe('AI Formula Generation', function () use ($testFields, $testVariables):
                 'context' => ['fields' => []],
             ]);
 
-            $response->assertStatus(422)
+            $response->assertUnprocessable()
                 ->assertJsonValidationErrors(['formula_prompt']);
         });
 
@@ -80,7 +80,7 @@ describe('AI Formula Generation', function () use ($testFields, $testVariables):
                 'context' => ['fields' => []],
             ]);
 
-            $response->assertStatus(422)
+            $response->assertUnprocessable()
                 ->assertJsonValidationErrors(['formula_prompt']);
         });
 
@@ -153,7 +153,7 @@ describe('AI Formula Generation', function () use ($testFields, $testVariables):
 
             $this->postJson(route('forms.ai.generate-formula'), [
                 'formula_prompt' => 'This request should be throttled',
-            ])->assertStatus(429);
+            ])->assertTooManyRequests();
         });
 
         it('uses the dedicated formula generation rate limiter', function (): void {

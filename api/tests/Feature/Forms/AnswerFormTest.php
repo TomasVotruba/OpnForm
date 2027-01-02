@@ -35,7 +35,7 @@ it('can not submit closed form', function (): void {
     $formData = $this->generateFormSubmissionData($form);
 
     $this->postJson(route('forms.answer', $form->slug), $formData)
-        ->assertStatus(403);
+        ->assertForbidden();
 });
 
 it('can submit form till max submissions count is not reached at limit', function (): void {
@@ -58,7 +58,7 @@ it('can submit form till max submissions count is not reached at limit', functio
 
     // Now, can not submit form, Because it's reached at submission limit
     $this->postJson(route('forms.answer', $form->slug), $formData)
-        ->assertStatus(403);
+        ->assertForbidden();
 });
 
 it('can not open draft form', function (): void {
@@ -69,7 +69,7 @@ it('can not open draft form', function (): void {
     ]);
 
     $this->getJson(route('forms.show', $form->slug))
-        ->assertStatus(404);
+        ->assertNotFound();
 });
 
 it('can not submit draft form', function (): void {
@@ -81,7 +81,7 @@ it('can not submit draft form', function (): void {
     $formData = $this->generateFormSubmissionData($form);
 
     $this->postJson(route('forms.answer', $form->slug), $formData)
-        ->assertStatus(403);
+        ->assertForbidden();
 });
 
 it('can not submit visibility closed form', function (): void {
@@ -93,7 +93,7 @@ it('can not submit visibility closed form', function (): void {
     $formData = $this->generateFormSubmissionData($form);
 
     $this->postJson(route('forms.answer', $form->slug), $formData)
-        ->assertStatus(403);
+        ->assertForbidden();
 });
 
 it('can not submit form with past dates', function (): void {
@@ -115,7 +115,7 @@ it('can not submit form with past dates', function (): void {
     $formData = $this->generateFormSubmissionData($form, $submissionData);
 
     $this->postJson(route('forms.answer', $form->slug), $formData)
-        ->assertStatus(422)
+        ->assertUnprocessable()
         ->assertJson([
             'message' => 'The Date must be a date after yesterday.',
         ]);
@@ -140,7 +140,7 @@ it('can not submit form with future dates', function (): void {
     $formData = $this->generateFormSubmissionData($form, $submissionData);
 
     $this->postJson(route('forms.answer', $form->slug), $formData)
-        ->assertStatus(422)
+        ->assertUnprocessable()
         ->assertJson([
             'message' => 'The Date must be a date before tomorrow.',
         ]);
@@ -230,7 +230,7 @@ it('can not submit form with failed custom validation condition', function (): v
     $formData = $this->generateFormSubmissionData($form, $submissionData);
 
     $this->postJson(route('forms.answer', $form->slug), $formData)
-        ->assertStatus(422)
+        ->assertUnprocessable()
         ->assertJson([
             'message' => $validationMessage,
         ]);
@@ -253,7 +253,7 @@ it('can validate form answer with precognition', function (): void {
     $response = $this->postJson(route('forms.answer', $form->slug), []);
     $errors = $response->json()['errors'];
     $this->assertEquals(sizeof($errors), 4);
-    $response->assertStatus(422);
+    $response->assertUnprocessable();
 
     // Fill in data for only Name.
     $submissionData = [];
@@ -297,7 +297,7 @@ it('can validate form answer with precognition', function (): void {
         ->postJson(route('forms.answer', $form->slug), $submissionData);
     $errors = $response->json()['errors'];
     $this->assertEquals(sizeof($errors), 1);
-    $response->assertStatus(422);
+    $response->assertUnprocessable();
 });
 
 it('executes custom validation before required field validation', function (): void {
@@ -341,7 +341,7 @@ it('executes custom validation before required field validation', function (): v
     $formData = $this->generateFormSubmissionData($form, $submissionData);
 
     $this->postJson(route('forms.answer', $form->slug), $formData)
-        ->assertStatus(422)
+        ->assertUnprocessable()
         ->assertJson([
             'message' => $validationMessage,
         ]);
@@ -453,7 +453,7 @@ it('rejects multi select submission below minimum selection', function (): void 
     ]);
 
     $this->postJson(route('forms.answer', $form->slug), $formData)
-        ->assertStatus(422)
+        ->assertUnprocessable()
         ->assertJson([
             'message' => 'Please select at least 3 options',
         ]);
@@ -490,7 +490,7 @@ it('rejects multi select submission above maximum selection', function (): void 
     ]);
 
     $this->postJson(route('forms.answer', $form->slug), $formData)
-        ->assertStatus(422)
+        ->assertUnprocessable()
         ->assertJson([
             'message' => 'Please select no more than 2 options',
         ]);

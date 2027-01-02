@@ -24,7 +24,7 @@ it('invalidates outstanding reset links after an authenticated password change',
         'token' => $token,
         'password' => 'AttackerPassword@123',
         'password_confirmation' => 'AttackerPassword@123',
-    ])->assertStatus(400);
+    ])->assertBadRequest();
     expect(Hash::check('NewPassword@123', $user->fresh()->password))->toBeTrue();
 });
 

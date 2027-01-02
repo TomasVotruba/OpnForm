@@ -353,7 +353,7 @@ it('safely ignores malformed structured feedback', function ($bad): void {
 
 it('asks SNS to retry a temporary signing certificate download failure', function (): void {
     Http::fake(['https://sns.eu-west-2.amazonaws.com/*' => Http::response('', 503)]);
-    $this->postJson('/aws/sns/ses/integration-events', snsEmailEnvelope(emailFeedback($this)))->assertStatus(503);
+    $this->postJson('/aws/sns/ses/integration-events', snsEmailEnvelope(emailFeedback($this)))->assertServiceUnavailable();
 });
 
 it('shows a known interruption immediately without erasing completed recipient evidence', function (): void {

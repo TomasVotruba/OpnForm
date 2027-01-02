@@ -116,7 +116,7 @@ it('rejects invalid or duplicate custom form slugs', function (): void {
 
     foreach ([$otherForm->slug, '', 'Has Spaces', 'UPPER', '-leading', 'double--hyphen', str_repeat('a', 101)] as $invalid) {
         $this->putJson(route('open.forms.regenerate-link', [$form->id, 'custom']), ['slug' => $invalid])
-            ->assertStatus(422)
+            ->assertUnprocessable()
             ->assertJsonValidationErrors(['slug']);
     }
 

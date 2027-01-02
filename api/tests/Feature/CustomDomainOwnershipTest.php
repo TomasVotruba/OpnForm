@@ -11,7 +11,7 @@ beforeEach(function (): void {
 
 it('rejects claiming an unverified domain even when it points at the platform', function (): void {
     $this->ownership->shouldReceive('txtRecords')->once()->andReturn([]);
-    $this->putJson(route('open.workspaces.save-custom-domains', $this->workspace), ['custom_domains' => ['forms.example.com']])->assertStatus(422)->assertJsonValidationErrors(['custom_domains']);
+    $this->putJson(route('open.workspaces.save-custom-domains', $this->workspace), ['custom_domains' => ['forms.example.com']])->assertUnprocessable()->assertJsonValidationErrors(['custom_domains']);
     expect($this->workspace->fresh()->custom_domains)->toBe([]);
 });
 
@@ -27,14 +27,14 @@ it('rejects a proof issued for another workspace', function (): void {
     $otherWorkspace = $this->createUserWorkspace($this->owner);
     $otherProof = $this->ownership->challenge($otherWorkspace->id, 'forms.example.com');
     $this->ownership->shouldReceive('txtRecords')->once()->andReturn([['txt' => $otherProof['value']]]);
-    $this->putJson(route('open.workspaces.save-custom-domains', $this->workspace), ['custom_domains' => ['forms.example.com']])->assertStatus(422);
+    $this->putJson(route('open.workspaces.save-custom-domains', $this->workspace), ['custom_domains' => ['forms.example.com']])->assertUnprocessable();
     expect($this->workspace->fresh()->custom_domains)->toBe([]);
 });
 
 it('rejects a proof issued for another domain', function (): void {
     $otherProof = $this->ownership->challenge($this->workspace->id, 'other.example.com');
     $this->ownership->shouldReceive('txtRecords')->once()->andReturn([['txt' => $otherProof['value']]]);
-    $this->putJson(route('open.workspaces.save-custom-domains', $this->workspace), ['custom_domains' => ['forms.example.com']])->assertStatus(422);
+    $this->putJson(route('open.workspaces.save-custom-domains', $this->workspace), ['custom_domains' => ['forms.example.com']])->assertUnprocessable();
 });
 
 it('preserves existing domains without a DNS check and allows removal', function (): void {
@@ -55,9 +55,9 @@ it('denies nonmembers access to domain proofs and mutations', function (): void 
 it('validates domain inputs without querying DNS', function (): void {
     $this->ownership->shouldNotReceive('txtRecords');
     foreach (['https://example.com', '-forms.example.com', str_repeat('a', 64).'.example.com', str_repeat(str_repeat('a', 60).'.', 4).'com', ['invalid']] as $domain) {
-        $this->putJson(route('open.workspaces.save-custom-domains', $this->workspace), ['custom_domains' => [$domain]])->assertStatus(422);
+        $this->putJson(route('open.workspaces.save-custom-domains', $this->workspace), ['custom_domains' => [$domain]])->assertUnprocessable();
     }
-    $this->getJson(route('open.workspaces.custom-domain-verification', $this->workspace).'?domain[]=example.com')->assertStatus(422);
+    $this->getJson(route('open.workspaces.custom-domain-verification', $this->workspace).'?domain[]=example.com')->assertUnprocessable();
 });
 
 it('issues stable canonical challenges bound to product workspace and domain', function (): void {
@@ -73,6 +73,6 @@ it('does not persist partially verified domain lists', function (): void {
     $this->ownership->shouldReceive('txtRecords')->with('_opnform-verification.second.example.com')->andReturn([]);
     $this->putJson(route('open.workspaces.save-custom-domains', $this->workspace), [
         'custom_domains' => ['first.example.com', 'second.example.com'],
-    ])->assertStatus(422);
+    ])->assertUnprocessable();
     expect($this->workspace->fresh()->custom_domains)->toBe([]);
 });

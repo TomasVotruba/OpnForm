@@ -52,7 +52,7 @@ it('cannot create payment intent for non-public form', function (): void {
     $this->form->update(['visibility' => 'private']);
 
     $this->postJson(route('forms.stripe-connect.create-intent', $this->form->slug))
-        ->assertStatus(404)
+        ->assertNotFound()
         ->assertJson([
             'message' => 'Form not found.'
         ]);
@@ -68,7 +68,7 @@ it('cannot create payment intent for form without payment block', function (): v
     $this->form->update(['properties' => $properties]);
 
     $this->postJson(route('forms.stripe-connect.create-intent', $this->form->slug))
-        ->assertStatus(400)
+        ->assertBadRequest()
         ->assertJson([
             'type' => 'error',
             'message' => 'Form does not have a payment block. If you just added a payment block, please save the form and try again.'
@@ -87,7 +87,7 @@ it('cannot create payment intent with invalid stripe account', function (): void
     $this->form->update(['properties' => $properties]);
 
     $this->postJson(route('forms.stripe-connect.create-intent', $this->form->slug))
-        ->assertStatus(400)
+        ->assertBadRequest()
         ->assertJson([
             'message' => 'Failed to find Stripe account'
         ]);
@@ -156,7 +156,7 @@ describe('payment amount with mentions', function (): void {
         ]);
 
         // Should not get "Invalid payment amount" error - parsing worked
-        $response->assertStatus(400);
+        $response->assertBadRequest();
         expect($response->json('message'))->not->toBe('Invalid payment amount. Please ensure the amount field has a valid value.');
     });
 
@@ -181,7 +181,7 @@ describe('payment amount with mentions', function (): void {
                 $textField['id'] => 'not a number'
             ]
         ])
-            ->assertStatus(400)
+            ->assertBadRequest()
             ->assertJson([
                 'message' => 'Invalid payment amount. Please ensure the amount field has a valid value.'
             ]);
@@ -206,7 +206,7 @@ describe('payment amount with mentions', function (): void {
         $this->postJson(route('forms.stripe-connect.create-intent', $this->form->slug), [
             'submission_data' => []
         ])
-            ->assertStatus(400)
+            ->assertBadRequest()
             ->assertJson([
                 'message' => 'Invalid payment amount. Please ensure the amount field has a valid value.'
             ]);
@@ -231,7 +231,7 @@ describe('payment amount with mentions', function (): void {
             ]
         ]);
 
-        $response->assertStatus(400);
+        $response->assertBadRequest();
         expect($response->json('message'))->not->toBe('Invalid payment amount. Please ensure the amount field has a valid value.');
     });
 
@@ -253,7 +253,7 @@ describe('payment amount with mentions', function (): void {
                 $numberField['id'] => -10
             ]
         ])
-            ->assertStatus(400)
+            ->assertBadRequest()
             ->assertJson([
                 'message' => 'Invalid payment amount. Please ensure the amount field has a valid value.'
             ]);

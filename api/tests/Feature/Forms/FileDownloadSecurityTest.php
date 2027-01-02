@@ -112,7 +112,7 @@ it('keeps signed attachment requests separate from the general API quota', funct
     for ($i = 0; $i < 100; $i++) {
         $this->getJson(route('open.forms.submissions.index', ['form' => $form]))->assertSuccessful();
     }
-    $this->getJson(route('open.forms.submissions.index', ['form' => $form]))->assertStatus(429);
+    $this->getJson(route('open.forms.submissions.index', ['form' => $form]))->assertTooManyRequests();
     $this->get($url)->assertOk();
 
     // Raising attachment capacity must not remove expiry/signature checks.
@@ -138,7 +138,7 @@ it('still rate limits signed attachment downloads per form and client', function
     for ($i = 0; $i < 600; $i++) {
         $this->get($url)->assertOk();
     }
-    $this->get($url)->assertStatus(429)->assertHeader('Retry-After');
+    $this->get($url)->assertTooManyRequests()->assertHeader('Retry-After');
 
     $otherForm = $this->createForm($user, $workspace);
     Storage::put(FileUploadPathService::getFileUploadPath($otherForm->id, $fileName), 'image bytes');

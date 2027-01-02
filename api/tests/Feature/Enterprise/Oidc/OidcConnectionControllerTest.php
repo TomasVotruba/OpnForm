@@ -123,7 +123,7 @@ describe('OidcConnectionController - Create Connection', function (): void {
 
         $response = $this->postJson("/open/workspaces/{$workspace->id}/oidc-connections", $data);
 
-        $response->assertStatus(201);
+        $response->assertCreated();
         $response->assertJsonStructure([
             'id',
             'name',
@@ -162,7 +162,7 @@ describe('OidcConnectionController - Create Connection', function (): void {
 
         $response = $this->postJson("/open/workspaces/{$workspace->id}/oidc-connections", $data);
 
-        $response->assertStatus(201);
+        $response->assertCreated();
         expect($response->json('name'))->toBe('Company SSO');
     });
 
@@ -173,7 +173,7 @@ describe('OidcConnectionController - Create Connection', function (): void {
 
         $response = $this->postJson("/open/workspaces/{$workspace->id}/oidc-connections", []);
 
-        $response->assertStatus(422);
+        $response->assertUnprocessable();
         $response->assertJsonValidationErrors(['name', 'slug', 'domain', 'issuer', 'client_id', 'client_secret']);
     });
 
@@ -195,7 +195,7 @@ describe('OidcConnectionController - Create Connection', function (): void {
 
         $response = $this->postJson("/open/workspaces/{$workspace->id}/oidc-connections", $data);
 
-        $response->assertStatus(422);
+        $response->assertUnprocessable();
         $response->assertJsonValidationErrors(['slug']);
     });
 
@@ -220,7 +220,7 @@ describe('OidcConnectionController - Create Connection', function (): void {
 
         $response = $this->postJson("/open/workspaces/{$workspace->id}/oidc-connections", $data);
 
-        $response->assertStatus(422);
+        $response->assertUnprocessable();
         $response->assertJsonValidationErrors(['domain']);
     });
 
@@ -251,7 +251,7 @@ describe('OidcConnectionController - Create Connection', function (): void {
 
         $response = $this->postJson("/open/workspaces/{$workspace->id}/oidc-connections", $data);
 
-        $response->assertStatus(422);
+        $response->assertUnprocessable();
         expect($response->json('message'))->toContain('already has an OIDC connection');
     });
 
@@ -275,7 +275,7 @@ describe('OidcConnectionController - Create Connection', function (): void {
 
         $response = $this->postJson("/open/workspaces/{$workspace->id}/oidc-connections", $data);
 
-        $response->assertStatus(201);
+        $response->assertCreated();
     });
 
     it('rejects domain that does not match user email domain', function (): void {
@@ -298,7 +298,7 @@ describe('OidcConnectionController - Create Connection', function (): void {
 
         $response = $this->postJson("/open/workspaces/{$workspace->id}/oidc-connections", $data);
 
-        $response->assertStatus(422);
+        $response->assertUnprocessable();
         $response->assertJsonValidationErrors(['domain']);
         expect($response->json('errors.domain.0'))->toContain('must match your email domain');
     });
@@ -323,7 +323,7 @@ describe('OidcConnectionController - Create Connection', function (): void {
 
         $response = $this->postJson("/open/workspaces/{$workspace->id}/oidc-connections", $data);
 
-        $response->assertStatus(422);
+        $response->assertUnprocessable();
         $response->assertJsonValidationErrors(['domain']);
         expect($response->json('errors.domain.0'))->toContain('Common email providers');
     });
@@ -348,7 +348,7 @@ describe('OidcConnectionController - Create Connection', function (): void {
 
         $response = $this->postJson("/open/workspaces/{$workspace->id}/oidc-connections", $data);
 
-        $response->assertStatus(201);
+        $response->assertCreated();
     });
 
     it('allows subdomain match when user has root domain email', function (): void {
@@ -371,7 +371,7 @@ describe('OidcConnectionController - Create Connection', function (): void {
 
         $response = $this->postJson("/open/workspaces/{$workspace->id}/oidc-connections", $data);
 
-        $response->assertStatus(201);
+        $response->assertCreated();
     });
 
     it('validates domain on update', function (): void {
@@ -393,7 +393,7 @@ describe('OidcConnectionController - Create Connection', function (): void {
             ['domain' => 'other.com']
         );
 
-        $response->assertStatus(422);
+        $response->assertUnprocessable();
         $response->assertJsonValidationErrors(['domain']);
     });
 
@@ -634,7 +634,7 @@ describe('OidcConnectionController - Delete Connection', function (): void {
 
         $response = $this->deleteJson("/open/workspaces/{$workspace->id}/oidc-connections/{$connection->id}");
 
-        $response->assertStatus(204);
+        $response->assertNoContent();
         expect(IdentityConnection::find($connection->id))->toBeNull();
     });
 
@@ -656,7 +656,7 @@ describe('OidcConnectionController - Delete Connection', function (): void {
 
         $response = $this->deleteJson("/open/workspaces/{$workspace->id}/oidc-connections/{$connection->id}");
 
-        $response->assertStatus(204);
+        $response->assertNoContent();
         expect(IdentityConnection::find($connection->id))->toBeNull();
     });
 
@@ -690,7 +690,7 @@ describe('OidcConnectionController - Delete Connection', function (): void {
 
         $response = $this->deleteJson("/open/workspaces/{$workspace->id}/oidc-connections/{$connection->id}");
 
-        $response->assertStatus(403);
+        $response->assertForbidden();
         expect(IdentityConnection::find($connection->id))->not->toBeNull();
     });
 });

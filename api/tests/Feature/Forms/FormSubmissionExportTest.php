@@ -299,7 +299,7 @@ it('rejects submission ids that do not belong to the form', function (): void {
         'submissionIds' => [$otherSubmissionId],
     ]);
 
-    $response->assertStatus(422)
+    $response->assertUnprocessable()
         ->assertJsonValidationErrors(['submissionIds.0']);
 });
 
@@ -350,7 +350,7 @@ it('cannot export form submissions with invalid columns', function (): void {
         ],
     ]));
 
-    $response->assertStatus(422)
+    $response->assertUnprocessable()
         ->assertJsonValidationErrors(['columns']);
 });
 
@@ -718,7 +718,7 @@ it('allows export status polling when the general api rate limit is exhausted', 
     }
 
     $this->getJson(route('open.forms.submissions.index', ['form' => $form]))
-        ->assertStatus(429);
+        ->assertTooManyRequests();
 
     $this->getJson(route('open.forms.submissions.export.status', [
         'form' => $form,

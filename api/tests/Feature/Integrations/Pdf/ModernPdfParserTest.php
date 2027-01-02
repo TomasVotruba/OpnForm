@@ -68,7 +68,7 @@ describe('Modern PDF parser compatibility', function (): void {
             ['file' => $file],
         );
 
-        $response->assertStatus(201)
+        $response->assertCreated()
             ->assertJsonPath('data.page_count', 1);
     });
 

@@ -93,7 +93,7 @@ describe('PDF Template - Signed URL', function (): void {
             ])
         );
 
-        $response->assertStatus(401);
+        $response->assertUnauthorized();
     });
 
     it('returns 404 for non-existent submission', function (): void {
@@ -123,7 +123,7 @@ describe('PDF Template - Signed URL', function (): void {
             ])
         );
 
-        $response->assertStatus(404);
+        $response->assertNotFound();
     });
 
     it('returns 404 for template belonging to different form', function (): void {
@@ -159,7 +159,7 @@ describe('PDF Template - Signed URL', function (): void {
             ])
         );
 
-        $response->assertStatus(404);
+        $response->assertNotFound();
     });
 });
 
@@ -252,7 +252,7 @@ describe('PDF Template - Download', function (): void {
             ])
         );
 
-        $response->assertStatus(403);
+        $response->assertForbidden();
     });
 
     it('returns 404 for template belonging to different form', function (): void {
@@ -293,7 +293,7 @@ describe('PDF Template - Download', function (): void {
 
         $response = $this->get($signedUrl);
 
-        $response->assertStatus(404);
+        $response->assertNotFound();
     });
 });
 
@@ -406,7 +406,7 @@ describe('PDF Template - Preview', function (): void {
             ])
         );
 
-        $response->assertStatus(401);
+        $response->assertUnauthorized();
     });
 });
 

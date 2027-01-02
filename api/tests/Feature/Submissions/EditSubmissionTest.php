@@ -59,7 +59,7 @@ it('cannot update form submission as non admin', function (): void {
     $submission = $form->submissions()->first();
     $this->actingAs($secondUser);
     $updateResponse = $this->putJson(route('open.forms.submissions.update', ['form' => $form, 'submission_id' => $submission->id]), $updatedFormData)
-        ->assertStatus(403);
+        ->assertForbidden();
 });
 
 it('keeps an existing upload canonical when an edited submission submits its signed URL', function (): void {

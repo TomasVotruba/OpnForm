@@ -23,7 +23,7 @@ describe('PDF Template Upload', function (): void {
             ['file' => $file]
         );
 
-        $response->assertStatus(201)
+        $response->assertCreated()
             ->assertJsonStructure([
                 'message',
                 'data' => [
@@ -57,7 +57,7 @@ describe('PDF Template Upload', function (): void {
             ['file' => $file]
         );
 
-        $response->assertStatus(422)
+        $response->assertUnprocessable()
             ->assertJsonValidationErrors(['file']);
     });
 
@@ -74,7 +74,7 @@ describe('PDF Template Upload', function (): void {
             ['file' => $file]
         );
 
-        $response->assertStatus(422)
+        $response->assertUnprocessable()
             ->assertJsonValidationErrors(['file']);
     });
 
@@ -91,7 +91,7 @@ describe('PDF Template Upload', function (): void {
             ['file' => $file]
         );
 
-        $response->assertStatus(401);
+        $response->assertUnauthorized();
     });
 
     it('requires authorization to upload to a form', function (): void {
@@ -110,7 +110,7 @@ describe('PDF Template Upload', function (): void {
             ['file' => $file]
         );
 
-        $response->assertStatus(403);
+        $response->assertForbidden();
     });
 });
 
@@ -125,7 +125,7 @@ describe('PDF Template Create from Scratch', function (): void {
 
         $response = $this->postJson(route('open.forms.pdf-templates.store', $form), []);
 
-        $response->assertStatus(201)
+        $response->assertCreated()
             ->assertJsonStructure([
                 'message',
                 'data' => [
@@ -187,7 +187,7 @@ describe('PDF Template Create from Scratch', function (): void {
 
         $response = $this->postJson(route('open.forms.pdf-templates.store', $form), []);
 
-        $response->assertStatus(201);
+        $response->assertCreated();
 
         $template = PdfTemplate::where('form_id', $form->id)->first();
         expect($template->name)->toBe('My PDF Template 1');
@@ -198,8 +198,8 @@ describe('PDF Template Create from Scratch', function (): void {
         $workspace = $this->createUserWorkspace($user);
         $form = $this->createForm($user, $workspace);
 
-        $this->postJson(route('open.forms.pdf-templates.store', $form), [])->assertStatus(201);
-        $this->postJson(route('open.forms.pdf-templates.store', $form), [])->assertStatus(201);
+        $this->postJson(route('open.forms.pdf-templates.store', $form), [])->assertCreated();
+        $this->postJson(route('open.forms.pdf-templates.store', $form), [])->assertCreated();
 
         $names = PdfTemplate::where('form_id', $form->id)->orderBy('id')->pluck('name')->all();
         expect($names)->toBe(['My PDF Template 1', 'My PDF Template 2']);
@@ -212,7 +212,7 @@ describe('PDF Template Create from Scratch', function (): void {
 
         $response = $this->postJson(route('open.forms.pdf-templates.store', $form), []);
 
-        $response->assertStatus(401);
+        $response->assertUnauthorized();
     });
 
     it('requires authorization to create from scratch', function (): void {
@@ -224,7 +224,7 @@ describe('PDF Template Create from Scratch', function (): void {
 
         $response = $this->postJson(route('open.forms.pdf-templates.store', $form), []);
 
-        $response->assertStatus(403);
+        $response->assertForbidden();
     });
 });
 
@@ -333,7 +333,7 @@ describe('PDF Template Show', function (): void {
             route('open.forms.pdf-templates.show', [$form1, $template])
         );
 
-        $response->assertStatus(404);
+        $response->assertNotFound();
     });
 });
 
@@ -386,7 +386,7 @@ describe('PDF Template Delete', function (): void {
             route('open.forms.pdf-templates.destroy', [$form1, $template])
         );
 
-        $response->assertStatus(404);
+        $response->assertNotFound();
         expect(PdfTemplate::find($template->id))->not->toBeNull();
     });
 });
@@ -436,7 +436,7 @@ describe('PDF Template Download', function (): void {
             route('open.forms.pdf-templates.download', [$form, $template])
         );
 
-        $response->assertStatus(404);
+        $response->assertNotFound();
     });
 });
 

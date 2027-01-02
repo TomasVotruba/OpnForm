@@ -28,7 +28,7 @@ describe('AppSumo webhook signature validation', function (): void {
         $this->postJson(route('appsumo.webhook'), [
             'test' => true,
             'event' => 'activate',
-        ])->assertStatus(401);
+        ])->assertUnauthorized();
     });
 
     it('rejects an empty signature', function (): void {
@@ -37,7 +37,7 @@ describe('AppSumo webhook signature validation', function (): void {
             'event' => 'activate',
         ], [
             'x-appsumo-signature' => '',
-        ])->assertStatus(401);
+        ])->assertUnauthorized();
     });
 
     it('rejects a wrong signature', function (): void {
@@ -46,7 +46,7 @@ describe('AppSumo webhook signature validation', function (): void {
             'event' => 'activate',
         ], [
             'x-appsumo-signature' => 'definitely-not-a-valid-hmac',
-        ])->assertStatus(401);
+        ])->assertUnauthorized();
     });
 
     it('rejects a signature computed with the wrong key', function (): void {
@@ -59,6 +59,6 @@ describe('AppSumo webhook signature validation', function (): void {
 
         $this->postJson(route('appsumo.webhook'), json_decode($payload, true), [
             'x-appsumo-signature' => $badSignature,
-        ])->assertStatus(401);
+        ])->assertUnauthorized();
     });
 });

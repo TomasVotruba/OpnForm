@@ -50,7 +50,7 @@ it('can log out', function (): void {
 
     $this->assertGuest();
     $this->getJson('/user')
-        ->assertStatus(401);
+        ->assertUnauthorized();
 });
 
 it('cannot login if user is blocked', function (): void {
@@ -62,7 +62,7 @@ it('cannot login if user is blocked', function (): void {
         'email' => $user->email,
         'password' => 'Abcd@1234',
     ])
-        ->assertStatus(403)
+        ->assertForbidden()
         ->assertJson(['message' => 'Your account has been blocked. Please contact support.']);
 
     $this->assertGuest();
@@ -85,7 +85,7 @@ it('blocks password login when OIDC force_login is enabled', function (): void {
         'email' => $user->email,
         'password' => 'Abcd@1234',
     ])
-        ->assertStatus(422)
+        ->assertUnprocessable()
         ->assertJsonValidationErrors(['email' => 'Password-based login is disabled. Please use OIDC authentication.']);
 
     $this->assertGuest();
@@ -140,7 +140,7 @@ it('does not allow a link token for a different account to bypass forced OIDC lo
         'password' => 'Abcd@1234',
         'oidc_link_token' => $linkToken,
     ])
-        ->assertStatus(422)
+        ->assertUnprocessable()
         ->assertJsonValidationErrors(['email' => 'Password-based login is disabled. Please use OIDC authentication.']);
 
     config(['oidc.force_login' => false]);

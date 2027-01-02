@@ -37,7 +37,7 @@ describe('TwoFactorController - Enable', function (): void {
 
         $response = $this->actingAs($user, 'api')
             ->postJson('/settings/two-factor/enable')
-            ->assertStatus(400)
+            ->assertBadRequest()
             ->assertJson([
                 'message' => 'Two-factor authentication is already enabled.',
             ]);
@@ -80,7 +80,7 @@ describe('TwoFactorController - Confirm', function (): void {
             ->postJson(route('settings.two-factor.confirm'), [
                 'code' => '000000',
             ])
-            ->assertStatus(422)
+            ->assertUnprocessable()
             ->assertJsonValidationErrors(['code']);
 
         expect($user->fresh()->hasTwoFactorEnabled())->toBeFalse();
@@ -94,7 +94,7 @@ describe('TwoFactorController - Confirm', function (): void {
             ->postJson(route('settings.two-factor.confirm'), [
                 'code' => '12345', // Too short
             ])
-            ->assertStatus(422)
+            ->assertUnprocessable()
             ->assertJsonValidationErrors(['code']);
     });
 
@@ -125,7 +125,7 @@ describe('TwoFactorController - Confirm', function (): void {
             expect($response->status())->toBe(400);
         }
 
-        $response->assertStatus(400)
+        $response->assertBadRequest()
             ->assertJson([
                 'message' => 'Two-factor authentication is already enabled.',
             ]);
@@ -198,7 +198,7 @@ describe('TwoFactorController - Disable', function (): void {
             ->postJson(route('settings.two-factor.disable'), [
                 'code' => '000000',
             ])
-            ->assertStatus(422)
+            ->assertUnprocessable()
             ->assertJsonValidationErrors(['code']);
 
         expect($user->fresh()->hasTwoFactorEnabled())->toBeTrue();
@@ -211,7 +211,7 @@ describe('TwoFactorController - Disable', function (): void {
             ->postJson(route('settings.two-factor.disable'), [
                 'code' => '123456',
             ])
-            ->assertStatus(400)
+            ->assertBadRequest()
             ->assertJson([
                 'message' => 'Two-factor authentication is not enabled.',
             ]);
@@ -252,7 +252,7 @@ describe('TwoFactorController - Recovery Codes', function (): void {
             ->postJson(route('settings.two-factor.recovery-codes'), [
                 'password' => 'wrongpassword',
             ])
-            ->assertStatus(422)
+            ->assertUnprocessable()
             ->assertJsonValidationErrors(['password']);
     });
 
@@ -265,7 +265,7 @@ describe('TwoFactorController - Recovery Codes', function (): void {
             ->postJson(route('settings.two-factor.recovery-codes'), [
                 'password' => 'password123',
             ])
-            ->assertStatus(400)
+            ->assertBadRequest()
             ->assertJson([
                 'message' => 'Two-factor authentication is not enabled.',
             ]);
@@ -334,7 +334,7 @@ describe('TwoFactorController - Regenerate Recovery Codes', function (): void {
             ->postJson(route('settings.two-factor.recovery-codes.regenerate'), [
                 'code' => '000000',
             ])
-            ->assertStatus(422)
+            ->assertUnprocessable()
             ->assertJsonValidationErrors(['code']);
     });
 
@@ -345,7 +345,7 @@ describe('TwoFactorController - Regenerate Recovery Codes', function (): void {
             ->postJson(route('settings.two-factor.recovery-codes.regenerate'), [
                 'code' => '123456',
             ])
-            ->assertStatus(400)
+            ->assertBadRequest()
             ->assertJson([
                 'message' => 'Two-factor authentication is not enabled.',
             ]);
@@ -526,7 +526,7 @@ describe('TwoFactorVerificationController - Verify', function (): void {
             'pending_auth_token' => $expiredToken,
             'code' => $verifyCode,
         ])
-            ->assertStatus(422)
+            ->assertUnprocessable()
             ->assertJsonValidationErrors(['pending_auth_token']);
     });
 
@@ -620,7 +620,7 @@ describe('TwoFactorVerificationController - Verify', function (): void {
             $this->postJson(route('two-factor.verify'), [
                 'pending_auth_token' => $token1,
                 'code' => '000000',
-            ])->assertStatus(422);
+            ])->assertUnprocessable();
         }
 
         // Token1 should now be rate limited
@@ -780,14 +780,14 @@ describe('TwoFactorVerificationController - Verify', function (): void {
         $response = $this->postJson(route('two-factor.verify'), [
             'pending_auth_token' => $pendingAuthToken,
             'code' => '12345', // 5 digits
-        ])->assertStatus(422)
+        ])->assertUnprocessable()
             ->assertJsonValidationErrors(['code']);
 
         // Test code that is too long (more than 8)
         $response = $this->postJson(route('two-factor.verify'), [
             'pending_auth_token' => $pendingAuthToken,
             'code' => '123456789', // 9 digits
-        ])->assertStatus(422)
+        ])->assertUnprocessable()
             ->assertJsonValidationErrors(['code']);
     });
 
@@ -1008,7 +1008,7 @@ describe('TwoFactorVerificationController - Verify', function (): void {
             $this->postJson(route('two-factor.verify'), [
                 'pending_auth_token' => $pendingAuthToken,
                 'code' => '000000',
-            ])->assertStatus(422);
+            ])->assertUnprocessable();
         }
 
         // 6th attempt should be rate limited
@@ -1048,7 +1048,7 @@ describe('Login Flow with 2FA', function (): void {
             'email' => $user->email,
             'password' => 'password123',
         ])
-            ->assertStatus(422)
+            ->assertUnprocessable()
             ->assertJson([
                 'requires_2fa' => true,
             ])
@@ -1089,6 +1089,6 @@ describe('Login Flow with 2FA', function (): void {
             'email' => $user->email,
             'password' => 'password123',
         ])
-            ->assertStatus(403);
+            ->assertForbidden();
     });
 });

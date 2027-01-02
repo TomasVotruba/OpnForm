@@ -63,6 +63,12 @@ final class NativeDeclarations extends NodeVisitorAbstract
                 }
             }
         }
+        if ($node instanceof Expr && str_starts_with($this->file, 'tests/')) {
+            $issue = ResponseAsserts::issue($node);
+            if ($issue !== null) {
+                $this->errors[] = "{$location} {$issue}";
+            }
+        }
         if (($node instanceof Closure || $node instanceof ArrowFunction) && !$node->returnType) {
             $kind = $node instanceof Closure ? 'closure' : 'arrow function';
             $this->errors[] = "{$location} Declare a native return type for this {$kind}.";

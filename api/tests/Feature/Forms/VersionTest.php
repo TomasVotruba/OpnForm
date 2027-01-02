@@ -30,21 +30,21 @@ describe('Form Versions', function (): void {
         $this->actingAsUser($otherUser);
 
         $this->getJson("/versions/form/{$form->id}")
-            ->assertStatus(403);
+            ->assertForbidden();
     });
 
     it('returns 404 for invalid model type', function (): void {
         $this->actingAsBusinessUser();
 
         $this->getJson('/versions/invalid/1')
-            ->assertStatus(400); // Error response from controller
+            ->assertBadRequest(); // Error response from controller
     });
 
     it('returns 404 for non-existent form', function (): void {
         $this->actingAsBusinessUser();
 
         $this->getJson('/versions/form/999999')
-            ->assertStatus(404);
+            ->assertNotFound();
     });
 
     it('filters out versions with empty diffs', function (): void {
@@ -108,7 +108,7 @@ describe('Submission Versions', function (): void {
         $this->actingAsUser($otherUser);
 
         $this->getJson("/versions/submission/{$submission->id}")
-            ->assertStatus(403);
+            ->assertForbidden();
     });
 });
 
@@ -194,7 +194,7 @@ describe('Submission Version Restore', function (): void {
         $this->actingAsUser($nonProUser);
 
         $this->postJson("/versions/{$version->version_id}/restore")
-            ->assertStatus(402)
+            ->assertPaymentRequired()
             ->assertJson(['required_tier' => 'business']);
     });
 
@@ -202,7 +202,7 @@ describe('Submission Version Restore', function (): void {
         $this->actingAsBusinessUser();
 
         $this->postJson('/versions/999999/restore')
-            ->assertStatus(404);
+            ->assertNotFound();
     });
 });
 

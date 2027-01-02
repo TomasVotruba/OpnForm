@@ -19,7 +19,7 @@ it('authorizes a registered customer domain from the pinned proxy', function ():
 
 it('rejects an unknown domain even from the pinned proxy', function (): void {
     $this->getJson('/caddy/ask-certificate/fictional-caddy-secret?domain=other-product.example.test')
-        ->assertStatus(400)
+        ->assertBadRequest()
         ->assertJson(['message' => 'Unauthorized domain']);
 });
 

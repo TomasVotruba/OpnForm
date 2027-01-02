@@ -70,7 +70,7 @@ it('cannot register with expired invite token', function (): void {
         'h-captcha-response' => 'test-token',
         'g-recaptcha-response' => 'test-token',
     ]);
-    $response->assertStatus(400)->assertJson([
+    $response->assertBadRequest()->assertJson([
         'message' => 'Invite token has expired.',
     ]);
     expect($this->workspace->users()->count())->toBe(1);
@@ -120,7 +120,7 @@ it('cannot re-register with accepted invite token', function (): void {
         'g-recaptcha-response' => 'test-token',
     ]);
 
-    $response->assertStatus(422)->assertJson([
+    $response->assertUnprocessable()->assertJson([
         'message' => 'The email has already been taken.',
     ]);
     expect($this->workspace->users()->count())->toBe(2);
@@ -155,7 +155,7 @@ it('can cancel user invite', function (): void {
         'h-captcha-response' => 'test-token',
         'g-recaptcha-response' => 'test-token',
     ]);
-    $response->assertStatus(400)->assertJson([
+    $response->assertBadRequest()->assertJson([
         'message' => 'Invite token is invalid.',
     ]);
 

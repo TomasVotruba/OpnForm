@@ -11,7 +11,7 @@ test('form accepts long redirect urls', function (): void {
 
     $this->putJson(route('open.forms.update', $form->id), array_merge($form->toArray(), [
         'redirect_url' => $longUrl
-    ]))->assertStatus(200);
+    ]))->assertOk();
 
     expect($form->fresh()->redirect_url)->toBe($longUrl);
 });
@@ -23,7 +23,7 @@ test('form accepts null redirect url', function (): void {
 
     $this->putJson(route('open.forms.update', $form->id), array_merge($form->toArray(), [
         'redirect_url' => null
-    ]))->assertStatus(200);
+    ]))->assertOk();
 
     expect($form->fresh()->redirect_url)->toBeNull();
 });

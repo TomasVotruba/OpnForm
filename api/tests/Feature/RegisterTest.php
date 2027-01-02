@@ -52,7 +52,7 @@ it('cannot register with existing email', function (): void {
         'password_confirmation' => 'Abcd@1234',
         'g-recaptcha-response' => 'test-token',
     ])
-        ->assertStatus(422)
+        ->assertUnprocessable()
         ->assertJsonValidationErrors(['email']);
 });
 
@@ -90,7 +90,7 @@ it('blocks registering a third user on a free self-hosted instance', function ()
         'password_confirmation' => 'Abcd@1234',
         'g-recaptcha-response' => 'test-token',
     ])
-        ->assertStatus(403)
+        ->assertForbidden()
         ->assertJson([
             'message' => 'Enterprise license is required to add more than 2 users to a self-hosted instance.',
         ]);
@@ -120,7 +120,7 @@ it('cannot register with disposable email', function (): void {
         'agree_terms' => true,
         'g-recaptcha-response' => 'test-token',
     ])
-        ->assertStatus(422)
+        ->assertUnprocessable()
         ->assertJsonValidationErrors(['email'])
         ->assertJson([
             'message' => 'Disposable email addresses are not allowed.',
@@ -147,7 +147,7 @@ it('requires hcaptcha token in production', function (): void {
         'password_confirmation' => 'Abcd@1234',
         'agree_terms' => true,
     ])
-        ->assertStatus(422)
+        ->assertUnprocessable()
         ->assertJsonValidationErrors(['g-recaptcha-response']);
 });
 
@@ -193,7 +193,7 @@ it('localizes invalid and expired workspace invitations separately', function (b
             'agree_terms' => true,
             'invite_token' => $token,
         ])
-        ->assertStatus(400)
+        ->assertBadRequest()
         ->assertJsonPath('message', $message);
 })->with([
     'invalid' => [false, 'Ce lien d’invitation est invalide.'],

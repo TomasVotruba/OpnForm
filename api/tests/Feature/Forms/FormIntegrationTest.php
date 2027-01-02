@@ -76,7 +76,7 @@ it('prevents updating another form integration via mismatched form and integrati
         'data' => [
             'webhook_url' => 'https://example.com/attacker-webhook'
         ]
-    ])->assertStatus(404);
+    ])->assertNotFound();
 
     $victimIntegration = \App\Models\Integration\FormIntegration::findOrFail((int) $victimIntegrationId);
     expect($victimIntegration->data->webhook_url)->toBe('https://example.com/victim-webhook');
@@ -104,7 +104,7 @@ it('prevents deleting another form integration via mismatched form and integrati
     $attackerForm = $this->createForm($attacker, $attackerWorkspace);
 
     $this->deleteJson(route('open.forms.integrations.destroy', [$attackerForm, $victimIntegrationId]))
-        ->assertStatus(404);
+        ->assertNotFound();
 
     $this->assertDatabaseHas('form_integrations', [
         'id' => $victimIntegrationId,
@@ -139,7 +139,7 @@ it('forbids non-admin users from viewing integrations and events', function (): 
     $this->actingAs($viewer, 'api');
 
     $this->getJson(route('open.forms.integrations.index', $form))
-        ->assertStatus(403);
+        ->assertForbidden();
 
     // Events require an integration id; fetch as owner first
     $this->actingAs($owner, 'api');
@@ -148,7 +148,7 @@ it('forbids non-admin users from viewing integrations and events', function (): 
     // Now as viewer, events should be forbidden as well
     $this->actingAs($viewer, 'api');
     $this->getJson(route('open.forms.integrations.events', [$form, $integrationId]))
-        ->assertStatus(403);
+        ->assertForbidden();
 });
 
 it('can create form integration with checkbox logic', function (): void {
@@ -227,7 +227,7 @@ describe('Webhook Integration', function (): void {
                     'webhook_url' => $url,
                 ],
             ])
-                ->assertStatus(422)
+                ->assertUnprocessable()
                 ->assertJsonValidationErrors(['data.webhook_url']);
         }
     });
@@ -444,7 +444,7 @@ describe('Webhook Integration', function (): void {
         ];
 
         $this->postJson(route('open.forms.integrations.create', $form), $data)
-            ->assertStatus(422)
+            ->assertUnprocessable()
             ->assertJsonValidationErrors(['data.webhook_secret']);
     });
 
@@ -466,7 +466,7 @@ describe('Webhook Integration', function (): void {
         ];
 
         $this->postJson(route('open.forms.integrations.create', $form), $data)
-            ->assertStatus(422)
+            ->assertUnprocessable()
             ->assertJsonValidationErrors(['data.webhook_headers']);
     });
 
@@ -488,7 +488,7 @@ describe('Webhook Integration', function (): void {
         ];
 
         $this->postJson(route('open.forms.integrations.create', $form), $data)
-            ->assertStatus(422)
+            ->assertUnprocessable()
             ->assertJsonValidationErrors(['data.webhook_headers']);
     });
 
@@ -510,7 +510,7 @@ describe('Webhook Integration', function (): void {
         ];
 
         $this->postJson(route('open.forms.integrations.create', $form), $data)
-            ->assertStatus(422)
+            ->assertUnprocessable()
             ->assertJsonValidationErrors(['data.webhook_headers']);
     });
 
@@ -544,7 +544,7 @@ describe('Webhook Integration', function (): void {
         ];
 
         $this->postJson(route('open.forms.integrations.create', $form), $data)
-            ->assertStatus(422)
+            ->assertUnprocessable()
             ->assertJsonValidationErrors(['data.webhook_headers']);
     });
 
@@ -568,7 +568,7 @@ describe('Webhook Integration', function (): void {
         ];
 
         $this->postJson(route('open.forms.integrations.create', $form), $data)
-            ->assertStatus(422)
+            ->assertUnprocessable()
             ->assertJsonValidationErrors(['data.webhook_headers']);
     });
 
@@ -592,7 +592,7 @@ describe('Webhook Integration', function (): void {
         ];
 
         $this->postJson(route('open.forms.integrations.create', $form), $data)
-            ->assertStatus(422)
+            ->assertUnprocessable()
             ->assertJsonValidationErrors(['data.webhook_headers']);
     });
 
@@ -704,7 +704,7 @@ describe('Webhook Integration', function (): void {
                 'views_submissions_count' => true,
                 'link_edit_submission' => true
             ]
-        ])->assertStatus(422)
+        ])->assertUnprocessable()
             ->assertJsonValidationErrors(['oauth_id']);
     });
 });

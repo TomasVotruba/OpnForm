@@ -25,7 +25,7 @@ describe('feature flags include license data for self-hosted', function (): void
 
         $response = $this->getJson('/content/feature-flags');
 
-        $response->assertStatus(200)
+        $response->assertOk()
             ->assertJson([
                 'self_hosted' => true,
             ]);
@@ -43,7 +43,7 @@ describe('feature flags include license data for self-hosted', function (): void
 
         $response = $this->getJson('/content/feature-flags');
 
-        $response->assertStatus(200)
+        $response->assertOk()
             ->assertJson([
                 'self_hosted' => true,
             ]);
@@ -59,7 +59,7 @@ describe('feature flags include license data for self-hosted', function (): void
 
         $response = $this->getJson('/content/feature-flags');
 
-        $response->assertStatus(200)
+        $response->assertOk()
             ->assertJson([
                 'self_hosted' => false,
             ]);

@@ -13,7 +13,7 @@ it('rejects html uploads in the temp upload endpoint', function (): void {
         'file' => UploadedFile::fake()->createWithContent('evil.html', '<html><script>alert(1)</script></html>'),
     ]);
 
-    $response->assertStatus(422)
+    $response->assertUnprocessable()
         ->assertJsonValidationErrors('file');
 });
 
@@ -24,7 +24,7 @@ it('rejects xml uploads in the temp upload endpoint', function (): void {
         'file' => UploadedFile::fake()->createWithContent('evil.xml', '<?xml version="1.0"?><root><script/></root>'),
     ]);
 
-    $response->assertStatus(422)
+    $response->assertUnprocessable()
         ->assertJsonValidationErrors('file');
 });
 
@@ -54,7 +54,7 @@ it('rejects blocked active content when moving temp files to public assets', fun
         'type' => 'files',
     ]);
 
-    $response->assertStatus(422)
+    $response->assertUnprocessable()
         ->assertJsonValidationErrors('url');
 });
 
@@ -159,7 +159,7 @@ it('throttles the unauthenticated upload endpoints without triple-counting a req
 
     $this->post('/upload-file', [
         'file' => UploadedFile::fake()->createWithContent('note-throttled.txt', 'ok'),
-    ])->assertStatus(429);
+    ])->assertTooManyRequests();
 
     $this->withServerVariables(['REMOTE_ADDR' => '192.0.2.11']);
 
@@ -181,7 +181,7 @@ it('throttles the unauthenticated upload endpoints without triple-counting a req
     $this->postJson('/open/forms/assets/upload', [
         'url' => 'asset_' . $uuid . '.txt',
         'type' => 'files',
-    ])->assertStatus(429);
+    ])->assertTooManyRequests();
 });
 
 it('keeps public upload endpoint rate limit buckets separate for the same client', function (): void {

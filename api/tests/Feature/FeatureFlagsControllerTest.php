@@ -24,7 +24,7 @@ it('returns feature flags', function (): void {
     $response = $this->getJson(route('content.feature-flags'));
 
     // Assert
-    $response->assertStatus(200)
+    $response->assertOk()
         ->assertJson([
             'self_hosted' => false,
             'custom_domains' => true,

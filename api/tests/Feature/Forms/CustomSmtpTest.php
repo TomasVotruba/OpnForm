@@ -14,7 +14,7 @@ it('can not save custom SMTP settings if not pro user', function (): void {
         'port' => '587',
         'username' => 'custom_username',
         'password' => 'custom_password',
-    ])->assertStatus(402);
+    ])->assertPaymentRequired();
 });
 
 it('send email with custom SMTP settings', function (): void {

@@ -72,7 +72,7 @@ test('make integration rejects private webhook urls', function (): void {
                 'webhook_url' => $url,
             ],
         ])
-            ->assertStatus(422)
+            ->assertUnprocessable()
             ->assertJsonValidationErrors(['data.webhook_url']);
     }
 });

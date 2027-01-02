@@ -64,7 +64,7 @@ describe('Submission UUID Identifiers', function (): void {
         $this->getJson(route('forms.fetchSubmission', [
             'form' => $this->form->slug,
             'submission_id' => $invalidUuid,
-        ]))->assertStatus(404);
+        ]))->assertNotFound();
     });
 
     it('returns 404 when editing submission with invalid UUID', function (): void {
@@ -75,7 +75,7 @@ describe('Submission UUID Identifiers', function (): void {
 
         $this->actingAsGuest();
         $this->postJson(route('forms.answer', $this->form), $submissionData)
-            ->assertStatus(404);
+            ->assertNotFound();
     });
 
     it('allows editing a completed submission using its explicit UUID', function (bool $withDraftHash): void {
@@ -126,7 +126,7 @@ describe('Submission UUID Identifiers', function (): void {
 
         $this->actingAsGuest();
         $this->postJson(route('forms.answer', $this->form), $editData)
-            ->assertStatus(404);
+            ->assertNotFound();
 
         expect($this->form->submissions()->count())->toBe(1);
 
@@ -153,7 +153,7 @@ describe('Submission UUID Identifiers', function (): void {
 
         $this->actingAsGuest();
         $this->postJson(route('forms.answer', $this->form), $editData)
-            ->assertStatus(404);
+            ->assertNotFound();
 
         expect($this->form->submissions()->count())->toBe(1);
         expect($submission->refresh()->data[$nameField['id']])->toBe('ORIGINAL_DATA');
@@ -183,7 +183,7 @@ describe('Legacy Hashid Rejection', function (): void {
         $this->getJson(route('forms.fetchSubmission', [
             'form' => $this->form->slug,
             'submission_id' => $hashid,
-        ]))->assertStatus(404);
+        ]))->assertNotFound();
     });
 
     it('rejects hashid access when submission has UUID', function (): void {
@@ -200,7 +200,7 @@ describe('Legacy Hashid Rejection', function (): void {
         $this->getJson(route('forms.fetchSubmission', [
             'form' => $this->form->slug,
             'submission_id' => $hashid,
-        ]))->assertStatus(404);
+        ]))->assertNotFound();
     });
 
     it('rejects hashid update when submission has UUID', function (): void {
@@ -217,7 +217,7 @@ describe('Legacy Hashid Rejection', function (): void {
 
         $this->actingAsGuest();
         $this->postJson(route('forms.answer', $this->form), $editData)
-            ->assertStatus(404);
+            ->assertNotFound();
     });
 
     it('rejects hashid update for legacy submission without UUID', function (): void {
@@ -233,7 +233,7 @@ describe('Legacy Hashid Rejection', function (): void {
         $editData['submission_id'] = $hashid;
 
         $this->postJson(route('forms.answer', $this->form), $editData)
-            ->assertStatus(404);
+            ->assertNotFound();
     });
 
     it('generates a UUID identifier for legacy submissions when building edit links', function (): void {
@@ -254,7 +254,7 @@ describe('Legacy Hashid Rejection', function (): void {
         $this->getJson(route('forms.fetchSubmission', [
             'form' => $this->form->slug,
             'submission_id' => 'invalid-hashid-xyz',
-        ]))->assertStatus(404);
+        ]))->assertNotFound();
     });
 });
 
@@ -277,7 +277,7 @@ describe('Submission Fetch Authorization', function (): void {
         $this->getJson(route('forms.fetchSubmission', [
             'form' => $form->slug,
             'submission_id' => $submission->public_id,
-        ]))->assertStatus(404);
+        ]))->assertNotFound();
     });
 
     it('returns 403 when editable submissions disabled', function (): void {
@@ -297,7 +297,7 @@ describe('Submission Fetch Authorization', function (): void {
         $this->getJson(route('forms.fetchSubmission', [
             'form' => $form->slug,
             'submission_id' => $submission->public_id,
-        ]))->assertStatus(403);
+        ]))->assertForbidden();
     });
 });
 
@@ -410,7 +410,7 @@ describe('Submission update blocked when editable submissions disabled', functio
         $editData['submission_id'] = $hashid;
 
         $this->postJson(route('forms.answer', $form), $editData)
-            ->assertStatus(404);
+            ->assertNotFound();
 
         expect($form->submissions()->count())->toBe(1);
         $submission->refresh();

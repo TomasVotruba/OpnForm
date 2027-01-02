@@ -82,7 +82,7 @@ it('prevents fetching another form integration events via mismatched form and in
     $attackerForm = $this->createForm($attacker, $attackerWorkspace);
 
     $this->getJson(route('open.forms.integrations.events', [$attackerForm, $victimIntegrationId]))
-        ->assertStatus(404);
+        ->assertNotFound();
 });
 
 it('can retry a failed integration event', function (): void {
@@ -184,7 +184,7 @@ it('rejects retrying a successful integration event', function (): void {
         ->first();
 
     $this->postJson(route('open.forms.integrations.events.retry', [$form, $integrationId, $successEvent->id]))
-        ->assertStatus(422)
+        ->assertUnprocessable()
         ->assertJson([
             'message' => 'Only failed events can be retried.',
         ]);
@@ -213,7 +213,7 @@ it('rejects retrying a failed event without submission data', function (): void 
     ]);
 
     $this->postJson(route('open.forms.integrations.events.retry', [$form, $integrationId, $failedEvent->id]))
-        ->assertStatus(422)
+        ->assertUnprocessable()
         ->assertJson([
             'message' => 'This event cannot be retried because submission data is unavailable.',
         ]);
@@ -326,7 +326,7 @@ it('rejects retrying a failed event that was already successfully retried', func
     ]);
 
     $this->postJson(route('open.forms.integrations.events.retry', [$form, $integrationId, $failedEvent->id]))
-        ->assertStatus(422)
+        ->assertUnprocessable()
         ->assertJson([
             'message' => 'This event has already been successfully retried.',
         ]);

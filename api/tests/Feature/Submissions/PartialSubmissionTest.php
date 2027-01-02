@@ -170,7 +170,7 @@ it('rejects a partial submission update from a raw numeric submission id', funct
     $attackData['submission_id'] = (string) $victimSubmission->id;
 
     $this->postJson(route('forms.answer', $form->slug), $attackData)
-        ->assertStatus(404);
+        ->assertNotFound();
 
     expect($form->submissions()->count())->toBe(1);
 
@@ -204,7 +204,7 @@ it('rejects a completed submission update from a raw numeric submission id in a 
     $attackData['submission_id'] = (string) $completedSubmission->id;
 
     $this->postJson(route('forms.answer', $form->slug), $attackData)
-        ->assertStatus(404);
+        ->assertNotFound();
 
     expect($form->submissions()->count())->toBe(1);
 
@@ -319,7 +319,7 @@ it('requires at least one field with value for partial submission', function ():
     $formData = ['is_partial' => true];
 
     $this->postJson(route('forms.answer', $form->slug), $formData)
-        ->assertStatus(422)
+        ->assertUnprocessable()
         ->assertJson([
             'message' => 'At least one field must have a value for partial submissions.'
         ]);
@@ -523,7 +523,7 @@ it('validates required fields when is_partial sent to form without partial submi
     // Send only is_partial with no field data — should be rejected by validation
     $this->postJson(route('forms.answer', $form->slug), [
         'is_partial' => true,
-    ])->assertStatus(422);
+    ])->assertUnprocessable();
 });
 
 it('validates required fields when is_partial sent on free tier form', function (): void {
@@ -540,7 +540,7 @@ it('validates required fields when is_partial sent on free tier form', function 
     // Free tier cannot use partial submissions, so validation should run
     $this->postJson(route('forms.answer', $form->slug), [
         'is_partial' => true,
-    ])->assertStatus(422);
+    ])->assertUnprocessable();
 });
 
 it('validates required fields when is_partial is false on partial-enabled form', function (): void {
@@ -557,7 +557,7 @@ it('validates required fields when is_partial is false on partial-enabled form',
     // is_partial: false is a completed submission — required fields must be validated
     $this->postJson(route('forms.answer', $form->slug), [
         'is_partial' => false,
-    ])->assertStatus(422);
+    ])->assertUnprocessable();
 });
 
 it('stores completed submission when is_partial is string false on partial-enabled form', function (): void {
