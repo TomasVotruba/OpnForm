@@ -178,5 +178,5 @@ it('update password', function (): void {
         ])
         ->assertSuccessful();
 
-    $this->assertTrue(Hash::check('Abcd@1234_updated', $user->password));
+    expect(Hash::check('Abcd@1234_updated', $user->password))->toBeTrue();
 });

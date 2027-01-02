@@ -33,7 +33,7 @@ it('can validate file types', function (): void {
         $path = FileUploadPathService::getTmpFileUploadPath($uuid);
         Storage::put($path, str_repeat('x', 100)); // Small file
 
-        $this->assertTrue($validator->passes('file', $file));
+        expect($validator->passes('file', $file))->toBeTrue();
     });
 
     // Test invalid file type
@@ -43,7 +43,7 @@ it('can validate file types', function (): void {
     $path = FileUploadPathService::getTmpFileUploadPath($uuid);
     Storage::put($path, str_repeat('x', 100));
 
-    $this->assertFalse($validator->passes('file', $invalidFile));
+    expect($validator->passes('file', $invalidFile))->toBeFalse();
 });
 
 it('can validate file size', function (): void {
@@ -58,7 +58,7 @@ it('can validate file size', function (): void {
     $path = FileUploadPathService::getTmpFileUploadPath($uuid);
     Storage::put($path, str_repeat('x', 1000000)); // Exactly 1MB
 
-    $this->assertTrue($validator->passes('file', $validFile));
+    expect($validator->passes('file', $validFile))->toBeTrue();
 
     // Create file with invalid size (2MB, exceeds limit)
     $invalidFile = 'file_name_' . Str::uuid() . '.pdf';
@@ -67,7 +67,7 @@ it('can validate file size', function (): void {
     $path = FileUploadPathService::getTmpFileUploadPath($uuid);
     Storage::put($path, str_repeat('x', 2000000)); // 2MB file
 
-    $this->assertFalse($validator->passes('file', $invalidFile));
+    expect($validator->passes('file', $invalidFile))->toBeFalse();
 });
 
 it('enforces PDF-only uploads through Laravel validation', function (string $extension, bool $allowed): void {

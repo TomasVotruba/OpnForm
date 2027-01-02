@@ -622,7 +622,7 @@ it('can not set custom slug when not self hosted', function (): void {
             'type' => 'success',
             'message' => 'Form created.'
         ]);
-    $this->assertNotEquals($response->json('form.slug'), 'my-custom-slug-123');
+    expect($response->json('form.slug'))->not->toEqual('my-custom-slug-123');
 });
 
 it('can set custom slug when self hosted', function (): void {
@@ -640,7 +640,7 @@ it('can set custom slug when self hosted', function (): void {
             'type' => 'success',
             'message' => 'Form created.'
         ]);
-    $this->assertEquals($response->json('form.slug'), 'my-custom-slug-123');
+    expect($response->json('form.slug'))->toEqual('my-custom-slug-123');
 });
 
 it('rejects invalid custom slug format when self hosted', function (): void {

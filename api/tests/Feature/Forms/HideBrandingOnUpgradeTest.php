@@ -15,7 +15,7 @@ it('can hide branding on upgrade', function (): void {
     // Forms don't have branding removed when created
     $forms = $user->workspaces()->with('forms')->get()->pluck('forms')->flatten();
     $forms->each(function ($form): void {
-        $this->assertEquals($form->no_branding, false);
+        expect($form->no_branding)->toEqual(false);
     });
 
     // User subscribes
@@ -30,6 +30,6 @@ it('can hide branding on upgrade', function (): void {
     // Forms have branding removed after subscription
     $forms = $user->workspaces()->with('forms')->get()->pluck('forms')->flatten();
     $forms->each(function ($form): void {
-        $this->assertEquals($form->no_branding, true);
+        expect($form->no_branding)->toEqual(true);
     });
 });

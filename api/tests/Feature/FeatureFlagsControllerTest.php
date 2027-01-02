@@ -65,5 +65,5 @@ it('caches feature flags', function (): void {
     $response = $controller->index();
 
     // Assert
-    $this->assertEquals(['some' => 'data'], $response->getData(true));
+    expect($response->getData(true))->toEqual(['some' => 'data']);
 });

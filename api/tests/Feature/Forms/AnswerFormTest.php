@@ -252,7 +252,7 @@ it('can validate form answer with precognition', function (): void {
     // Empty submission data should fail validation, with all 4 required fields
     $response = $this->postJson(route('forms.answer', $form->slug), []);
     $errors = $response->json()['errors'];
-    $this->assertEquals(sizeof($errors), 4);
+    expect($errors)->toHaveCount(4);
     $response->assertStatus(422);
 
     // Fill in data for only Name.
@@ -296,7 +296,7 @@ it('can validate form answer with precognition', function (): void {
     ])
         ->postJson(route('forms.answer', $form->slug), $submissionData);
     $errors = $response->json()['errors'];
-    $this->assertEquals(sizeof($errors), 1);
+    expect($errors)->toHaveCount(1);
     $response->assertStatus(422);
 });
 
@@ -379,8 +379,8 @@ it('can update form submission if database fields update is set', function (): v
         ]);
 
     $submission = $form->submissions()->first();
-    $this->assertEquals('test@test.com', $submission->data[$emailField['id']]);
-    $this->assertEquals('Test 1', $submission->data[$nameField['id']]);
+    expect($submission->data[$emailField['id']])->toEqual('test@test.com');
+    expect($submission->data[$nameField['id']])->toEqual('Test 1');
 });
 
 it('can submit form with valid multi select min/max constraints', function (): void {

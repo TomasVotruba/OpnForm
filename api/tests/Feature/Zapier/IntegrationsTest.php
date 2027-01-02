@@ -318,8 +318,8 @@ test('poll for the latest submission', function (): void {
     $responseData = $response->json()[0];
     $receivedData = collect($responseData['data'])->values()->pluck('value')->toArray();
 
-    $this->assertEmpty(array_diff(array_values($formData), $receivedData));
-    $this->assertSame($attribution, $responseData['meta']['attribution']);
+    expect(array_diff(array_values($formData), $receivedData))->toBeEmpty();
+    expect($responseData['meta']['attribution'])->toBe($attribution);
 });
 
 test('make up a submission when polling without any submission', function (): void {
