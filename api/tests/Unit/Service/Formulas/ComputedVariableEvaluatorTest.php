@@ -91,7 +91,7 @@ describe('ComputedVariableEvaluator', function (): void {
         $evaluator = new ComputedVariableEvaluator($variables, []);
         $result = $evaluator->getValue('cv_nonexistent');
 
-        expect($result)->toBe(null);
+        expect($result)->toBeNull();
     });
 
     it('handles empty variable list', function (): void {

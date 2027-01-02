@@ -41,7 +41,7 @@ describe('OAuthContextService', function (): void {
             'autoClose'
         ];
 
-        expect(count($expectedContextKeys))->toBe(6);
+        expect($expectedContextKeys)->toHaveCount(6);
         expect(in_array('intent', $expectedContextKeys))->toBeTrue();
         expect(in_array('invite_token', $expectedContextKeys))->toBeTrue();
     });

@@ -40,7 +40,7 @@ it('check form statistic for views & submissions counts', function (): void {
     expect($form->submissions_count)->toBe(16);
     expect($form->views()->count())->toBe(5);
     expect($form->submissions()->count())->toBe(16);
-    expect(count($statistics))->toBe(2); // 1 per day for 2 different dates
+    expect($statistics)->toHaveCount(2); // 1 per day for 2 different dates
     expect($statistics[0]['date'])->toBe(now()->subDays(2)->toDateString());
     expect($statistics[0]['data']['views'])->toBe(1);
     expect($statistics[0]['data']['submissions'])->toBe(0);

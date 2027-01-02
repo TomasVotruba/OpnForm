@@ -15,8 +15,8 @@ describe('Formula Evaluator', function (): void {
         });
 
         it('evaluates boolean literals', function (): void {
-            expect(Evaluator::evaluate('TRUE'))->toBe(true);
-            expect(Evaluator::evaluate('FALSE'))->toBe(false);
+            expect(Evaluator::evaluate('TRUE'))->toBeTrue();
+            expect(Evaluator::evaluate('FALSE'))->toBeFalse();
         });
     });
 
@@ -29,7 +29,7 @@ describe('Formula Evaluator', function (): void {
         });
 
         it('returns null for missing fields', function (): void {
-            expect(Evaluator::evaluate('{missing}', []))->toBe(null);
+            expect(Evaluator::evaluate('{missing}', []))->toBeNull();
         });
     });
 
@@ -52,7 +52,7 @@ describe('Formula Evaluator', function (): void {
         });
 
         it('returns null for division by zero', function (): void {
-            expect(Evaluator::evaluate('10 / 0'))->toBe(null);
+            expect(Evaluator::evaluate('10 / 0'))->toBeNull();
         });
 
         it('respects operator precedence', function (): void {
@@ -94,46 +94,46 @@ describe('Formula Evaluator', function (): void {
         });
 
         it('evaluates NOT', function (): void {
-            expect(Evaluator::evaluate('NOT TRUE'))->toBe(false);
-            expect(Evaluator::evaluate('NOT FALSE'))->toBe(true);
+            expect(Evaluator::evaluate('NOT TRUE'))->toBeFalse();
+            expect(Evaluator::evaluate('NOT FALSE'))->toBeTrue();
         });
     });
 
     describe('comparison operations', function (): void {
         it('evaluates equals', function (): void {
-            expect(Evaluator::evaluate('1 = 1'))->toBe(true);
-            expect(Evaluator::evaluate('1 = 2'))->toBe(false);
+            expect(Evaluator::evaluate('1 = 1'))->toBeTrue();
+            expect(Evaluator::evaluate('1 = 2'))->toBeFalse();
         });
 
         it('evaluates equals case-insensitive for strings', function (): void {
-            expect(Evaluator::evaluate('"Hello" = "hello"'))->toBe(true);
+            expect(Evaluator::evaluate('"Hello" = "hello"'))->toBeTrue();
         });
 
         it('evaluates not equals', function (): void {
-            expect(Evaluator::evaluate('1 <> 2'))->toBe(true);
-            expect(Evaluator::evaluate('1 <> 1'))->toBe(false);
+            expect(Evaluator::evaluate('1 <> 2'))->toBeTrue();
+            expect(Evaluator::evaluate('1 <> 1'))->toBeFalse();
         });
 
         it('evaluates less than', function (): void {
-            expect(Evaluator::evaluate('1 < 2'))->toBe(true);
-            expect(Evaluator::evaluate('2 < 1'))->toBe(false);
+            expect(Evaluator::evaluate('1 < 2'))->toBeTrue();
+            expect(Evaluator::evaluate('2 < 1'))->toBeFalse();
         });
 
         it('evaluates greater than', function (): void {
-            expect(Evaluator::evaluate('2 > 1'))->toBe(true);
-            expect(Evaluator::evaluate('1 > 2'))->toBe(false);
+            expect(Evaluator::evaluate('2 > 1'))->toBeTrue();
+            expect(Evaluator::evaluate('1 > 2'))->toBeFalse();
         });
 
         it('evaluates less than or equal', function (): void {
-            expect(Evaluator::evaluate('1 <= 2'))->toBe(true);
-            expect(Evaluator::evaluate('2 <= 2'))->toBe(true);
-            expect(Evaluator::evaluate('3 <= 2'))->toBe(false);
+            expect(Evaluator::evaluate('1 <= 2'))->toBeTrue();
+            expect(Evaluator::evaluate('2 <= 2'))->toBeTrue();
+            expect(Evaluator::evaluate('3 <= 2'))->toBeFalse();
         });
 
         it('evaluates greater than or equal', function (): void {
-            expect(Evaluator::evaluate('2 >= 1'))->toBe(true);
-            expect(Evaluator::evaluate('2 >= 2'))->toBe(true);
-            expect(Evaluator::evaluate('1 >= 2'))->toBe(false);
+            expect(Evaluator::evaluate('2 >= 1'))->toBeTrue();
+            expect(Evaluator::evaluate('2 >= 2'))->toBeTrue();
+            expect(Evaluator::evaluate('1 >= 2'))->toBeFalse();
         });
     });
 
@@ -226,23 +226,23 @@ describe('Formula Evaluator', function (): void {
             });
 
             it('evaluates AND', function (): void {
-                expect(Evaluator::evaluate('AND(TRUE, TRUE)'))->toBe(true);
-                expect(Evaluator::evaluate('AND(TRUE, FALSE)'))->toBe(false);
+                expect(Evaluator::evaluate('AND(TRUE, TRUE)'))->toBeTrue();
+                expect(Evaluator::evaluate('AND(TRUE, FALSE)'))->toBeFalse();
             });
 
             it('evaluates OR', function (): void {
-                expect(Evaluator::evaluate('OR(TRUE, FALSE)'))->toBe(true);
-                expect(Evaluator::evaluate('OR(FALSE, FALSE)'))->toBe(false);
+                expect(Evaluator::evaluate('OR(TRUE, FALSE)'))->toBeTrue();
+                expect(Evaluator::evaluate('OR(FALSE, FALSE)'))->toBeFalse();
             });
 
             it('evaluates ISBLANK', function (): void {
-                expect(Evaluator::evaluate('ISBLANK("")'))->toBe(true);
-                expect(Evaluator::evaluate('ISBLANK("hello")'))->toBe(false);
+                expect(Evaluator::evaluate('ISBLANK("")'))->toBeTrue();
+                expect(Evaluator::evaluate('ISBLANK("hello")'))->toBeFalse();
             });
 
             it('evaluates ISNUMBER', function (): void {
-                expect(Evaluator::evaluate('ISNUMBER(42)'))->toBe(true);
-                expect(Evaluator::evaluate('ISNUMBER("hello")'))->toBe(false);
+                expect(Evaluator::evaluate('ISNUMBER(42)'))->toBeTrue();
+                expect(Evaluator::evaluate('ISNUMBER("hello")'))->toBeFalse();
             });
 
             it('evaluates IFBLANK', function (): void {
@@ -270,11 +270,11 @@ describe('Formula Evaluator', function (): void {
 
     describe('error handling', function (): void {
         it('returns null for invalid formulas', function (): void {
-            expect(Evaluator::evaluate('INVALID_FORMULA('))->toBe(null);
+            expect(Evaluator::evaluate('INVALID_FORMULA('))->toBeNull();
         });
 
         it('returns null when field values cause errors', function (): void {
-            expect(Evaluator::evaluate('10 / {value}', ['value' => 0]))->toBe(null);
+            expect(Evaluator::evaluate('10 / {value}', ['value' => 0]))->toBeNull();
         });
     });
 
@@ -282,7 +282,7 @@ describe('Formula Evaluator', function (): void {
         it('returns null when nesting exceeds max depth of 10', function (): void {
             // Create a deeply nested formula (11 levels deep should fail)
             $formula = 'ABS(ABS(ABS(ABS(ABS(ABS(ABS(ABS(ABS(ABS(ABS(1)))))))))))';
-            expect(Evaluator::evaluate($formula))->toBe(null);
+            expect(Evaluator::evaluate($formula))->toBeNull();
         });
 
         it('evaluates formulas within depth limit', function (): void {

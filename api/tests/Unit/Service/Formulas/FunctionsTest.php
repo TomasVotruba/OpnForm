@@ -30,7 +30,7 @@ describe('Formula Functions', function (): void {
             });
 
             it('returns null for empty input', function (): void {
-                expect(MathFunctions::AVERAGE([]))->toBe(null);
+                expect(MathFunctions::AVERAGE([]))->toBeNull();
             });
         });
 
@@ -79,7 +79,7 @@ describe('Formula Functions', function (): void {
             });
 
             it('returns null for division by zero', function (): void {
-                expect(MathFunctions::MOD(10, 0))->toBe(null);
+                expect(MathFunctions::MOD(10, 0))->toBeNull();
             });
         });
 
@@ -95,7 +95,7 @@ describe('Formula Functions', function (): void {
             });
 
             it('returns null for negative numbers', function (): void {
-                expect(MathFunctions::SQRT(-1))->toBe(null);
+                expect(MathFunctions::SQRT(-1))->toBeNull();
             });
         });
     });
@@ -195,72 +195,72 @@ describe('Formula Functions', function (): void {
 
         describe('AND', function (): void {
             it('returns true when all conditions are true', function (): void {
-                expect(LogicFunctions::AND(true, true, true))->toBe(true);
+                expect(LogicFunctions::AND(true, true, true))->toBeTrue();
             });
 
             it('returns false when any condition is false', function (): void {
-                expect(LogicFunctions::AND(true, false, true))->toBe(false);
+                expect(LogicFunctions::AND(true, false, true))->toBeFalse();
             });
         });
 
         describe('OR', function (): void {
             it('returns true when any condition is true', function (): void {
-                expect(LogicFunctions::OR(false, true, false))->toBe(true);
+                expect(LogicFunctions::OR(false, true, false))->toBeTrue();
             });
 
             it('returns false when all conditions are false', function (): void {
-                expect(LogicFunctions::OR(false, false, false))->toBe(false);
+                expect(LogicFunctions::OR(false, false, false))->toBeFalse();
             });
         });
 
         describe('NOT', function (): void {
             it('negates boolean', function (): void {
-                expect(LogicFunctions::NOT(true))->toBe(false);
-                expect(LogicFunctions::NOT(false))->toBe(true);
+                expect(LogicFunctions::NOT(true))->toBeFalse();
+                expect(LogicFunctions::NOT(false))->toBeTrue();
             });
         });
 
         describe('XOR', function (): void {
             it('returns true for odd number of true values', function (): void {
-                expect(LogicFunctions::XOR(true, false))->toBe(true);
+                expect(LogicFunctions::XOR(true, false))->toBeTrue();
             });
 
             it('returns false for even number of true values', function (): void {
-                expect(LogicFunctions::XOR(true, true))->toBe(false);
+                expect(LogicFunctions::XOR(true, true))->toBeFalse();
             });
         });
 
         describe('ISBLANK', function (): void {
             it('returns true for blank values', function (): void {
-                expect(LogicFunctions::ISBLANK(''))->toBe(true);
-                expect(LogicFunctions::ISBLANK(null))->toBe(true);
+                expect(LogicFunctions::ISBLANK(''))->toBeTrue();
+                expect(LogicFunctions::ISBLANK(null))->toBeTrue();
             });
 
             it('returns false for non-blank values', function (): void {
-                expect(LogicFunctions::ISBLANK('hello'))->toBe(false);
-                expect(LogicFunctions::ISBLANK(0))->toBe(false);
+                expect(LogicFunctions::ISBLANK('hello'))->toBeFalse();
+                expect(LogicFunctions::ISBLANK(0))->toBeFalse();
             });
         });
 
         describe('ISNUMBER', function (): void {
             it('returns true for numbers', function (): void {
-                expect(LogicFunctions::ISNUMBER(42))->toBe(true);
-                expect(LogicFunctions::ISNUMBER('42'))->toBe(true);
+                expect(LogicFunctions::ISNUMBER(42))->toBeTrue();
+                expect(LogicFunctions::ISNUMBER('42'))->toBeTrue();
             });
 
             it('returns false for non-numbers', function (): void {
-                expect(LogicFunctions::ISNUMBER('hello'))->toBe(false);
+                expect(LogicFunctions::ISNUMBER('hello'))->toBeFalse();
             });
         });
 
         describe('ISTEXT', function (): void {
             it('returns true for non-empty strings', function (): void {
-                expect(LogicFunctions::ISTEXT('hello'))->toBe(true);
+                expect(LogicFunctions::ISTEXT('hello'))->toBeTrue();
             });
 
             it('returns false for empty string or non-strings', function (): void {
-                expect(LogicFunctions::ISTEXT(''))->toBe(false);
-                expect(LogicFunctions::ISTEXT(42))->toBe(false);
+                expect(LogicFunctions::ISTEXT(''))->toBeFalse();
+                expect(LogicFunctions::ISTEXT(42))->toBeFalse();
             });
         });
 
@@ -281,7 +281,7 @@ describe('Formula Functions', function (): void {
             });
 
             it('returns null if all blank', function (): void {
-                expect(LogicFunctions::COALESCE('', null, ''))->toBe(null);
+                expect(LogicFunctions::COALESCE('', null, ''))->toBeNull();
             });
         });
 
@@ -302,8 +302,8 @@ describe('Formula Functions', function (): void {
             });
 
             it('returns null for invalid index', function (): void {
-                expect(LogicFunctions::CHOOSE(0, 'a', 'b', 'c'))->toBe(null);
-                expect(LogicFunctions::CHOOSE(5, 'a', 'b', 'c'))->toBe(null);
+                expect(LogicFunctions::CHOOSE(0, 'a', 'b', 'c'))->toBeNull();
+                expect(LogicFunctions::CHOOSE(5, 'a', 'b', 'c'))->toBeNull();
             });
         });
     });

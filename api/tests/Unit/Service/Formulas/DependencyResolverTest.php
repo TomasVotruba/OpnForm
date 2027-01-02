@@ -132,7 +132,7 @@ describe('Dependency Resolver', function (): void {
                 'formula' => '{cv_a}'
             ]);
 
-            expect($wouldCycle)->toBe(true);
+            expect($wouldCycle)->toBeTrue();
         });
 
         it('returns false if change is safe', function (): void {
@@ -145,7 +145,7 @@ describe('Dependency Resolver', function (): void {
                 'formula' => '{cv_a}'
             ]);
 
-            expect($wouldCycle)->toBe(false);
+            expect($wouldCycle)->toBeFalse();
         });
     });
 

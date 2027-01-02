@@ -40,7 +40,7 @@ it('renders a custom logo even when opnform branding is disabled', function (): 
     expect($html)->not->toContain('border-bottom: 1px solid #edf2f7;');
     expect($html)->not->toContain('box-shadow: 0 2px 0');
     expect($html)->not->toContain('All rights reserved.');
-    expect(preg_match('/<body[^>]*background-color:\s*#f5f5f5;/i', $html))->toBe(1);
+    expect($html)->toMatch('/<body[^>]*background-color:\s*#f5f5f5;/i');
 });
 
 it('inlines resize styles in generated email content html', function (): void {

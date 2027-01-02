@@ -36,8 +36,8 @@ describe('OAuthInviteService', function (): void {
         $sameEmail = 'invited@example.com';
         $differentEmail = 'wrong@example.com';
 
-        expect(strtolower($sameEmail) === strtolower($invitedEmail))->toBeTrue();
-        expect(strtolower($differentEmail) === strtolower($invitedEmail))->toBeFalse();
+        expect(strtolower($sameEmail))->toBe(strtolower($invitedEmail));
+        expect(strtolower($differentEmail))->not->toBe(strtolower($invitedEmail));
     });
 
     it('validates email restriction error message format', function (): void {

@@ -27,7 +27,7 @@ it('round trips a real tax spreadsheet without losing identifiers, amounts, or h
             ->and($rows[1][0])->toBe('00123')
             ->and($rows[2][0])->toBe('00999')
             ->and($rows[1][1])->not->toBeNull()
-            ->and(is_numeric($rows[1][1]))->toBeTrue()
+            ->and($rows[1][1])->toBeNumeric()
             ->and((float) $rows[1][1])->toBe(0.0)
             ->and((float) $rows[2][1])->toBe(25.5)
             ->and($rows[1][2])->toBe('Été 東京')

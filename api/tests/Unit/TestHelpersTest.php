@@ -28,7 +28,7 @@ it('can make a form for a database', function (): void {
     $workspace = $this->createUserWorkspace($user);
     $form = $this->makeForm($user, $workspace);
     expect($form->title)->not()->toBeNull();
-    expect(count($form->properties))->not()->toBe(0);
+    expect($form->properties)->not->toBeEmpty();
 });
 
 it('pro user workspace has pro plan tier', function (): void {

@@ -71,7 +71,7 @@ describe('Formula Lexer', function (): void {
             $tokens = $lexer->tokenize();
 
             expect($tokens[0]->type)->toBe(Token::BOOLEAN);
-            expect($tokens[0]->value)->toBe(true);
+            expect($tokens[0]->value)->toBeTrue();
         });
 
         it('tokenizes FALSE', function (): void {
@@ -79,15 +79,15 @@ describe('Formula Lexer', function (): void {
             $tokens = $lexer->tokenize();
 
             expect($tokens[0]->type)->toBe(Token::BOOLEAN);
-            expect($tokens[0]->value)->toBe(false);
+            expect($tokens[0]->value)->toBeFalse();
         });
 
         it('is case-insensitive for booleans', function (): void {
             $lexer1 = new Lexer('true');
             $lexer2 = new Lexer('True');
 
-            expect($lexer1->tokenize()[0]->value)->toBe(true);
-            expect($lexer2->tokenize()[0]->value)->toBe(true);
+            expect($lexer1->tokenize()[0]->value)->toBeTrue();
+            expect($lexer2->tokenize()[0]->value)->toBeTrue();
         });
     });
 

@@ -70,7 +70,7 @@ it('reports every stored key with permissions refused by Passport', function (in
     'public key on first boot' => [0600, 0644, 'oauth-public.key'],
     'private key only' => [0775, 0660, 'oauth-private.key'],
     'both keys after restart' => [0775, 0775, 'oauth-private.key and oauth-public.key'],
-])->skip(PHP_OS_FAMILY === 'Windows');
+])->skipOnWindows();
 
 it('fails when Passport keys are missing', function (): void {
     $this->artisan('mcp:check-oauth-keys --environment-only')

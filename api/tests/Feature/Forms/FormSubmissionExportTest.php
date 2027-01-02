@@ -470,11 +470,11 @@ it('preserves multiline values without corrupting CSV rows', function (): void {
     $content = ob_get_clean();
     $rows = parseCsvRows($content);
 
-    expect(count($rows))->toBe(3); // Header + 2 data rows
+    expect($rows)->toHaveCount(3); // Header + 2 data rows
 
     $headerColumnCount = count($rows[0]);
     foreach ($rows as $row) {
-        expect(count($row))->toBe($headerColumnCount);
+        expect($row)->toHaveCount($headerColumnCount);
     }
 
     expect($content)->toContain('First paragraph.');

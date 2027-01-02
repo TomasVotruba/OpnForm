@@ -53,7 +53,7 @@ describe('OAuth data structures', function (): void {
         ];
 
         // Verify we have all expected context keys
-        expect(count($expectedContextKeys))->toBe(6);
+        expect($expectedContextKeys)->toHaveCount(6);
         expect(in_array('intent', $expectedContextKeys))->toBeTrue();
         expect(in_array('invite_token', $expectedContextKeys))->toBeTrue();
     });
@@ -62,13 +62,13 @@ describe('OAuth data structures', function (): void {
         $requiredUserDataFields = ['id', 'name', 'email', 'provider_user_id'];
         $optionalUserDataFields = ['access_token', 'refresh_token', 'avatar', 'scopes'];
 
-        expect(count($requiredUserDataFields))->toBe(4);
-        expect(count($optionalUserDataFields))->toBe(4);
+        expect($requiredUserDataFields)->toHaveCount(4);
+        expect($optionalUserDataFields)->toHaveCount(4);
     });
 
     it('validates JWT response structure', function (): void {
         $jwtResponseKeys = ['access_token', 'token_type', 'expires_in'];
-        expect(count($jwtResponseKeys))->toBe(3);
+        expect($jwtResponseKeys)->toHaveCount(3);
         expect(in_array('access_token', $jwtResponseKeys))->toBeTrue();
     });
 });

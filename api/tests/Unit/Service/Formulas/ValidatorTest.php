@@ -7,33 +7,33 @@ describe('Formula Validator', function (): void {
         it('validates correct syntax', function (): void {
             $validator = new Validator();
             $result = $validator->validate('1 + 2');
-            expect($result->valid)->toBe(true);
+            expect($result->valid)->toBeTrue();
             expect($result->errors)->toHaveCount(0);
         });
 
         it('rejects empty formulas', function (): void {
             $validator = new Validator();
             $result = $validator->validate('');
-            expect($result->valid)->toBe(false);
+            expect($result->valid)->toBeFalse();
             expect($result->errors[0]['message'])->toContain('empty');
         });
 
         it('rejects whitespace-only formulas', function (): void {
             $validator = new Validator();
             $result = $validator->validate('   ');
-            expect($result->valid)->toBe(false);
+            expect($result->valid)->toBeFalse();
         });
 
         it('rejects invalid syntax', function (): void {
             $validator = new Validator();
             $result = $validator->validate('1 + + 2');
-            expect($result->valid)->toBe(false);
+            expect($result->valid)->toBeFalse();
         });
 
         it('rejects unterminated strings', function (): void {
             $validator = new Validator();
             $result = $validator->validate('"unterminated');
-            expect($result->valid)->toBe(false);
+            expect($result->valid)->toBeFalse();
         });
     });
 
@@ -45,7 +45,7 @@ describe('Formula Validator', function (): void {
             ];
             $validator = new Validator(['availableFields' => $fields]);
             $result = $validator->validate('{field1} + {field2}');
-            expect($result->valid)->toBe(true);
+            expect($result->valid)->toBeTrue();
         });
 
         it('rejects unknown field references', function (): void {
@@ -54,7 +54,7 @@ describe('Formula Validator', function (): void {
             ];
             $validator = new Validator(['availableFields' => $fields]);
             $result = $validator->validate('{unknown_field}');
-            expect($result->valid)->toBe(false);
+            expect($result->valid)->toBeFalse();
             expect($result->errors[0]['message'])->toContain('Unknown field');
         });
 
@@ -65,7 +65,7 @@ describe('Formula Validator', function (): void {
             ];
             $validator = new Validator(['availableFields' => $fields]);
             $result = $validator->validate('{field}');
-            expect($result->valid)->toBe(false);
+            expect($result->valid)->toBeFalse();
             expect($result->errors[0]['message'])->toContain('Did you mean');
         });
     });
@@ -74,20 +74,20 @@ describe('Formula Validator', function (): void {
         it('validates known functions', function (): void {
             $validator = new Validator();
             $result = $validator->validate('SUM(1, 2, 3)');
-            expect($result->valid)->toBe(true);
+            expect($result->valid)->toBeTrue();
         });
 
         it('rejects unknown functions', function (): void {
             $validator = new Validator();
             $result = $validator->validate('UNKNOWN_FUNC()');
-            expect($result->valid)->toBe(false);
+            expect($result->valid)->toBeFalse();
             expect($result->errors[0]['message'])->toContain('Unknown function');
         });
 
         it('suggests similar function names', function (): void {
             $validator = new Validator();
             $result = $validator->validate('SUMM(1, 2)');
-            expect($result->valid)->toBe(false);
+            expect($result->valid)->toBeFalse();
             expect($result->errors[0]['message'])->toContain('Did you mean');
         });
 
@@ -97,7 +97,7 @@ describe('Formula Validator', function (): void {
             ]);
             $result = $validator->validate('MOD({field1})');
 
-            expect($result->valid)->toBe(false);
+            expect($result->valid)->toBeFalse();
             expect($result->errors[0]['message'])->toBe('Function MOD() requires exactly 2 arguments, but got 1.');
         });
 
@@ -107,7 +107,7 @@ describe('Formula Validator', function (): void {
             ]);
             $result = $validator->validate('COUNT({field1}, 1)');
 
-            expect($result->valid)->toBe(false);
+            expect($result->valid)->toBeFalse();
             expect($result->errors[0]['message'])->toBe('Function COUNT() accepts at most 1 argument, but got 2.');
         });
     });
@@ -125,7 +125,7 @@ describe('Formula Validator', function (): void {
                 'availableVariables' => $variables
             ]);
             $result = $validator->validate('{cv_var1} + {field1}');
-            expect($result->valid)->toBe(true);
+            expect($result->valid)->toBeTrue();
         });
 
         it('detects self-reference', function (): void {
@@ -138,7 +138,7 @@ describe('Formula Validator', function (): void {
                 'currentVariableId' => 'cv_var1'
             ]);
             $result = $validator->validate('{cv_var1} + 1');
-            expect($result->valid)->toBe(false);
+            expect($result->valid)->toBeFalse();
             expect($result->errors[0]['message'])->toContain('reference itself');
         });
     });
@@ -158,7 +158,7 @@ describe('Formula Validator', function (): void {
 
         it('handles duplicate field references', function (): void {
             $refs = Validator::extractFieldReferences('{field1} + {field1}');
-            expect(count($refs))->toBe(2);
+            expect($refs)->toHaveCount(2);
         });
     });
 });
